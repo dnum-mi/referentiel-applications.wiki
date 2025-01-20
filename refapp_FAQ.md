@@ -2,4 +2,4 @@
 
 ## Comment accéder au service via l'interface graphique ?
 
-## Comment accéder au service via l'API
+## Comment accéder au service via l'API ?

@@ -35,9 +35,9 @@ todo: ecrire une description du projet
 
 ```mermaid
 erDiagram
-    Applications }o --o| Applications : "Est parent de"
+    Applications }o --o| Applications : "Est apparenté à"
     Applications }o --o| Tags : "Fait partie de"
-    Applications }o --o| Purpose : "A pour objectif"
+    Applications }o --o| Purpose : "A pour finalité"
     Applications }o --o| Conformity : "S'applique à"
     Applications }o --o| Acteur : "Est partie prenante de"
 
@@ -50,12 +50,10 @@ erDiagram
     }
      
     Tags {
-         uuid id
          string label               
     }
      
     Purpose {
-         uuid id
          string label               
     }
 
@@ -65,7 +63,6 @@ erDiagram
     }
 
     Acteur {
-         uuid id
          string label               
     }
 
@@ -86,20 +83,21 @@ erDiagram
 | Applications | shortName | Nom abrégé | Nom abrégé de l'application |
 | Applications | description | Description | Description de l'application |
 | Applications | parentId | Relation | Relation vers une application |
-| Applications/lifecycle | lifecycle | Objet Cycle de vie | Statut indiquant si l'application est : en construction ; en production ; en décommissionnent ; ou décommissionné |
-| Applications/lifecycle | status | Cycle de vie - Statut | Statut indiquant si l'application est : en construction ; en production ; en décommissionnent ; ou décommissionné |
+| Applications/lifecycle | lifecycle | Objet Lifecycle | Objet représentant les informations relatives aux Cycle de vie d'une applications |
+| Applications/lifecycle | status | Statut de vie | Statut indiquant si l'application est : en construction ; en production ; en décommissionnent ; ou décommissionné |
 | Applications | tags | Tags | Liste de tags |
 | Applications | purposes | Finalités | Liste des finalités métier de l’application |
 | Applications/compliances | compliance | Objet Conformité | Objet représentant les informations relatives aux conformités d'une applications |
-| Applications/compliances | type | Nom | Description |
-| Applications/compliances | name | Nom | Description |
-| Applications/compliances | validityEnd | Nom | Description |
-| Applications/compliances | validityStart | Nom | Description |
-| Applications/compliances | scoreValue | Nom | Description |
-| Applications/compliances | scoreUnit | Nom | Description |
-| Applications/compliances | notes | Nom | Description |
-| Applications/actors | actor | Objet Acteur | Liste d'objets représentant les informations relative aux acteurs d'une applications |
-| Applications/actors | role | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application (Responsable métier, référent technique, référent d’hébergement, responsable SSI) |
+| Applications/compliances | type | Typologie de la conformité | Description |
+| Applications/compliances | name | Nom de la conformité | Description |
+| Applications/compliances | status | Statut de la conformité | Statut de la conformité : conforme ; partiellement conforme ; non conforme ; ou non concerné |
+| Applications/compliances | validityStart | Début de validité | Date de début de validité pour la conformité |
+| Applications/compliances | validityEnd | Fin de validité |  Date de fin de validité pour la conformité |
+| Applications/compliances | scoreValue | Score de conformité | Score d'évaluation de la conformité |
+| Applications/compliances | scoreUnit | Unité du score de conformité | Unité du score d'évaluation de la conformité |
+| Applications/compliances | notes | Notes publique | Notes publique relatives à la conformités |
+| Applications/actors | actor | Objet Acteur | Objet représentant les informations relative aux acteurs d'une applications |
+| Applications/actors | role | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application (Responsable métier, référent technique, référent d’hébergement, responsable SSI ...) |
 
 ---
 

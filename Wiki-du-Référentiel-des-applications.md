@@ -36,7 +36,7 @@ todo: ecrire une description du projet
 ```mermaid
 erDiagram
     Applications }o --o| Applications : "Est apparenté à"
-    Applications }o --o| Tags : "Fait partie de"
+    Applications }o --o{ Tags : "Fait partie de"
     Applications }o --o| Purpose : "A pour finalité"
     Applications }o --o| Conformity : "S'applique à"
     Applications }o --o| Acteur : "Est partie prenante de"

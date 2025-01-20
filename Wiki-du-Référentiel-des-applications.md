@@ -73,7 +73,7 @@ erDiagram
     }
 ```
 
-##### Dictionnaire
+##### Objet application
 
 | Objet | Id | Nom | Description |
 |--|--|--|--|
@@ -83,10 +83,20 @@ erDiagram
 | Applications | shortName | Nom abrégé | Nom abrégé de l'application |
 | Applications | description | Description | Description de l'application |
 | Applications | parentId | Relation | Relation vers une application |
-| Applications/lifecycle | lifecycle | Objet Lifecycle | Objet représentant les informations relatives aux Cycle de vie d'une applications |
-| Applications/lifecycle | status | Statut de vie | Statut indiquant si l'application est : en construction ; en production ; en décommissionnent ; ou décommissionné |
 | Applications | tags | Tags | Liste de tags |
 | Applications | purposes | Finalités | Liste des finalités métier de l’application |
+
+##### Objet applications/lifecycle
+
+| Objet | Id | Nom | Description |
+|--|--|--|--|
+| Applications/lifecycle | lifecycle | Objet Lifecycle | Objet représentant les informations relatives aux Cycle de vie d'une applications |
+| Applications/lifecycle | status | Statut de vie | Statut indiquant si l'application est : en construction ; en production ; en décommissionnent ; ou décommissionné |
+
+##### Objet applications/lifecycle
+
+| Objet | Id | Nom | Description |
+|--|--|--|--|
 | Applications/compliances | compliance | Objet Conformité | Objet représentant les informations relatives aux conformités d'une applications |
 | Applications/compliances | type | Typologie de la conformité | Description |
 | Applications/compliances | name | Nom de la conformité | Description |
@@ -96,8 +106,14 @@ erDiagram
 | Applications/compliances | scoreValue | Score de conformité | Score d'évaluation de la conformité |
 | Applications/compliances | scoreUnit | Unité du score de conformité | Unité du score d'évaluation de la conformité |
 | Applications/compliances | notes | Notes publique | Notes publique relatives à la conformités |
-| Applications/actors | actor | Objet Acteur | Objet représentant les informations relative aux acteurs d'une applications |
+
+##### Objet applications/actors
+l'objet _actor_ représente les informations relative un acteur pour une applications.
+
+| Objet | Id | Nom | Description |
+|--|--|--|--|
 | Applications/actors | role | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application (Responsable métier, référent technique, référent d’hébergement, responsable SSI ...) |
+| Applications/actors | email | Mail de l'acteur | Mail professionnel de contact |
 
 ---
 

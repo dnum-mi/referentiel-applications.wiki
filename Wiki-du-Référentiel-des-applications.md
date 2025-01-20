@@ -76,17 +76,30 @@ erDiagram
     }
 ```
 
-##### Dictionaire
+##### Dictionnaire
 
 | Objet | Id | Nom | Description |
 |--|--|--|--|
-| Application | id | Identifiant unique | Identifiant unique de l'application dans le referentiel des applications |
-| Application | label | Nom | Nom de l'application - C'est le champ utilisé pour la recherche |
-| Application | shortName | Nom abrégé | Nom abrégé de l'application |
-| Application | description | Description | Description de l'application |
-| Application | lifecycldeId | Cycle de vie Statut | Indicateur indiquant si l'application est en construction, en production ou décomissioné |
-| Tags | tags |label | Nom du tag|
-| Purposes | objectifs |label | Nom du tag|
+| Applications | application | Objet Application | Objet représentant les informations relatives à une applications |
+| Applications | id | Identifiant unique | Identifiant unique de l'application généré par le référentiel des applications |
+| Applications | label | Nom | Nom de l'application - C'est le champ utilisé pour la recherche |
+| Applications | shortName | Nom abrégé | Nom abrégé de l'application |
+| Applications | description | Description | Description de l'application |
+| Applications | parentId | Relation | Relation vers une application |
+| Applications/lifecycle | lifecycle | Objet Cycle de vie | Statut indiquant si l'application est : en construction ; en production ; en décommissionnent ; ou décommissionné |
+| Applications/lifecycle | status | Cycle de vie - Statut | Statut indiquant si l'application est : en construction ; en production ; en décommissionnent ; ou décommissionné |
+| Applications | tags | Tags | Liste de tags |
+| Applications | purposes | Finalités | Liste des finalités métier de l’application |
+| Applications/compliances | compliance | Objet Conformité | Objet représentant les informations relatives aux conformités d'une applications |
+| Applications/compliances | type | Nom | Description |
+| Applications/compliances | name | Nom | Description |
+| Applications/compliances | validityEnd | Nom | Description |
+| Applications/compliances | validityStart | Nom | Description |
+| Applications/compliances | scoreValue | Nom | Description |
+| Applications/compliances | scoreUnit | Nom | Description |
+| Applications/compliances | notes | Nom | Description |
+| Applications/actors | actor | Objet Acteur | Liste d'objets représentant les informations relative aux acteurs d'une applications |
+| Applications/actors | role | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application (Responsable métier, référent technique, référent d’hébergement, responsable SSI) |
 
 ---
 
@@ -94,7 +107,7 @@ erDiagram
 
 ### Introduction de l'Équipe
 
-Voici les membresde l'équipe sur le référentiel des applications !
+Voici les membres de l'équipe sur le référentiel des applications !
 
 ### Structure de l'Équipe
 

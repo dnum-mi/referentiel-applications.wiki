@@ -31,8 +31,13 @@ erDiagram
     }
 
     Compliance {
-         uuid id
-         string label               
+         string name
+         enum status
+         datetime validityStart
+         datetime validityEnd
+         string scoreValue
+         string scoreUnit
+         string notes                
     }
 
     Actor {

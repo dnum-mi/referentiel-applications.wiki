@@ -1,0 +1,1 @@
+# Guide d'installation du référentiel des applications

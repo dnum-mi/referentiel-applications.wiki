@@ -4,49 +4,53 @@
 
 ```mermaid
 erDiagram
-    Applications }o --o| Applications : "Est apparenté à"
-    Applications }o --o{ Tags : "Fait partie de"
-    Applications }o --o| Purpose : "A pour finalité"
-    Applications }o --o| Conformity : "S'applique à"
-    Applications }o --o| Acteur : "Est partie prenante de"
+    Application |o--o{ Application : "Est apparenté à"
+    Application }o--|| Tag : "Est annoté par"
+    Application }o--|| Purpose : "A pour finalité"
+    Application }o--|| Compliance : "Est en suivi d’application de"
+    Application }o--|| Actor : "A pour partie prenante"
+    Application ||--|| Lifecycle : "A pour moment de vie"
 
-    Applications {
+    Application {
          uuid id
          string label               
          string shortName
          string description
-         enum lifecycldeId
     }
-     
-    Tags {
-         string label               
+    
+    Lifecycle {
+         enum status
+    }
+ 
+    Tag {
+         string text
     }
      
     Purpose {
-         string label               
+         string text
     }
 
-    Conformity {
+    Compliance {
          uuid id
          string label               
     }
 
-    Acteur {
-         string label               
+    Actor {
+         enum role
+         string email               
     }
 
     Correction {
-         uuid id
          string userId
          string label               
     }
 ```
 
 ### Objet application
+L'objet **Application** sert à représenter les informations relatives à une applications |
 
 | Objet | Id | Nom | Description |
-|--|--|--|--|
-| Applications | application | Objet Application | Objet représentant les informations relatives à une applications |
+|:--|:--:|:--:|:--|
 | Applications | id | Identifiant unique | Identifiant unique de l'application généré par le référentiel des applications |
 | Applications | label | Nom | Nom de l'application - C'est le champ utilisé pour la recherche |
 | Applications | shortName | Nom abrégé | Nom abrégé de l'application |
@@ -56,20 +60,20 @@ erDiagram
 | Applications | purposes | Finalités | Liste des finalités métier de l’application |
 
 ### Objet applications/lifecycle
+L'objet **Lifecycle** sert à représenter les informations relatives aux différents moments de vie (cycle de vie) d'une applications |
 
 | Objet | Id | Nom | Description |
-|--|--|--|--|
-| Applications/lifecycle | lifecycle | Objet Lifecycle | Objet représentant les informations relatives aux Cycle de vie d'une applications |
-| Applications/lifecycle | status | Statut de vie | Statut indiquant si l'application est : en construction ; en production ; en décommissionnent ; ou décommissionné |
+|:--|:--:|:--:|:--|
+| Applications/lifecycle | status | Statut de vie | Statut indiquant si l'application est :<br>- en construction ;<br>- en production ;<br>- en décommissionnent ;<br>- ou décommissionné |
 
-### Objet applications/lifecycle
+### Objet applications/compliances
+L'objet **Compliance** sert à représenter les informations relatives aux conformités d'une applications
 
 | Objet | Id | Nom | Description |
-|--|--|--|--|
-| Applications/compliances | compliance | Objet Conformité | Objet représentant les informations relatives aux conformités d'une applications |
+|:--|:--:|:--:|:--|
 | Applications/compliances | type | Typologie de la conformité | Description |
 | Applications/compliances | name | Nom de la conformité | Description |
-| Applications/compliances | status | Statut de la conformité | Statut de la conformité : conforme ; partiellement conforme ; non conforme ; ou non concerné |
+| Applications/compliances | status | Statut de la conformité | Statut de la conformité :<br>- conforme ;<br>- partiellement conforme ;<br>- non conforme ;<br>- ou non concerné |
 | Applications/compliances | validityStart | Début de validité | Date de début de validité pour la conformité |
 | Applications/compliances | validityEnd | Fin de validité |  Date de fin de validité pour la conformité |
 | Applications/compliances | scoreValue | Score de conformité | Score d'évaluation de la conformité |
@@ -77,10 +81,10 @@ erDiagram
 | Applications/compliances | notes | Notes publique | Notes publique relatives à la conformités |
 
 ##### Objet applications/actors
-l'objet _actor_ représente les informations relative un acteur pour une applications.
+L'objet **Actor** sert à représenter les informations relative un acteur pour une applications.
 
 | Objet | Id | Nom | Description |
-|--|--|--|--|
+|:--|:--:|:--:|:--|
 | Applications/actors | role | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application (Responsable métier, référent technique, référent d’hébergement, responsable SSI ...) |
 | Applications/actors | email | Mail de l'acteur | Mail professionnel de contact |
 

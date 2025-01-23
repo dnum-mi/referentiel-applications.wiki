@@ -7,9 +7,10 @@ erDiagram
     Application |o--o{ Application : "Est apparenté à"
     Application }o--|| Tag : "Est annoté par"
     Application }o--|| Purpose : "A pour finalité"
-    Application }o--|| Compliance : "Est en suivi d’application de"
+    Application }o--|| Compliance : "Est en suivi de"
     Application }o--|| Actor : "A pour partie prenante"
     Application ||--|| Lifecycle : "A pour moment de vie"
+    Application }o--|| Anomaly-notification : "A des signalements sur les données"
 
     Application {
          uuid id
@@ -30,7 +31,13 @@ erDiagram
          string text
     }
 
+    Actor {
+         enum role
+         string email               
+    }
+
     Compliance {
+         enum type
          string name
          enum status
          datetime validityStart
@@ -40,57 +47,71 @@ erDiagram
          string notes                
     }
 
-    Actor {
-         enum role
-         string email               
-    }
-
-    Correction {
-         string userId
-         string label               
+    Anomaly-notification {
+         email notifier 
+         string description
+         enum status
+         dateTime createdAt
+         dateTime updatedAt
     }
 ```
 
+
 ### Objet application
-L'objet **Application** sert à représenter les informations relatives à une applications |
+L'objet **Application** sert à représenter les informations relatives à une applications.
 
 | Objet | Id | Nom | Description |
 |:--|:--:|:--:|:--|
-| Applications | id | Identifiant unique | Identifiant unique de l'application généré par le référentiel des applications |
-| Applications | label | Nom | Nom de l'application - C'est le champ utilisé pour la recherche |
-| Applications | shortName | Nom abrégé | Nom abrégé de l'application |
-| Applications | description | Description | Description de l'application |
-| Applications | parentId | Relation | Relation vers une application |
-| Applications | tags | Tags | Liste de tags |
-| Applications | purposes | Finalités | Liste des finalités métier de l’application |
+| Application | id | Identifiant unique | Identifiant unique de l'application généré par le référentiel des applications |
+| Application | label | Nom | Nom de l'application - C'est le champ utilisé pour la recherche |
+| Application | shortName | Nom abrégé | Nom abrégé de l'application |
+| Application | description | Description | Description de l'application |
+| Application | parentId | Relation | Relation vers une application |
+| Application | tags | Tags | Liste de tags |
+| Application | purposes | Finalités | Liste des finalités métier pour l’application |
 
-### Objet applications/lifecycle
-L'objet **Lifecycle** sert à représenter les informations relatives aux différents moments de vie (cycle de vie) d'une applications |
 
-| Objet | Id | Nom | Description |
-|:--|:--:|:--:|:--|
-| Applications/lifecycle | status | Statut de vie | Statut indiquant si l'application est :<br>- en construction ;<br>- en production ;<br>- en décommissionnent ;<br>- ou décommissionné |
-
-### Objet applications/compliances
-L'objet **Compliance** sert à représenter les informations relatives aux conformités d'une applications
+### Objet application/lifecycle
+L'objet **Lifecycle** sert à représenter les informations relatives aux différents moments de vie (cycle de vie) d'une applications.
 
 | Objet | Id | Nom | Description |
 |:--|:--:|:--:|:--|
-| Applications/compliances | type | Typologie de la conformité | Description |
-| Applications/compliances | name | Nom de la conformité | Description |
-| Applications/compliances | status | Statut de la conformité | Statut de la conformité :<br>- conforme ;<br>- partiellement conforme ;<br>- non conforme ;<br>- ou non concerné |
-| Applications/compliances | validityStart | Début de validité | Date de début de validité pour la conformité |
-| Applications/compliances | validityEnd | Fin de validité |  Date de fin de validité pour la conformité |
-| Applications/compliances | scoreValue | Score de conformité | Score d'évaluation de la conformité |
-| Applications/compliances | scoreUnit | Unité du score de conformité | Unité du score d'évaluation de la conformité |
-| Applications/compliances | notes | Notes publique | Notes publique relatives à la conformités |
+| Application/lifecycle | status | Statut de vie | Statut indiquant si l'application est : <br>- en construction ; <br>- en production ; <br>- en décommissionnent ; <br>- ou décommissionné |
 
-##### Objet applications/actors
+
+### Objet Application/compliance
+L'objet **Compliance** sert à représenter les informations relatives aux conformités d'une applications.
+
+| Objet | Id | Nom | Description |
+|:--|:--:|:--:|:--|
+| Application/compliance | type | Typologie de la conformité | Type de la conformité : <br>- Règlementaire ; <br>- Norme & standard  ; <br>- Politique numérique ; <br>- Contractuelle ; <br>- Sécurité ; <br>- Données personnelles |
+| Application/compliance | name | Nom de la conformité | Description |
+| Application/compliance | status | Statut de la conformité | Statut de la conformité : <br>- conforme ; <br>- partiellement conforme ; <br>- non conforme ; <br>- ou non concerné |
+| Application/compliance | validityStart | Début de validité | Date de début de validité pour la conformité |
+| Application/compliance | validityEnd | Fin de validité |  Date de fin de validité pour la conformité |
+| Application/compliance | scoreValue | Score de conformité | Score d'évaluation de la conformité |
+| Application/compliance | scoreUnit | Unité du score de conformité | Unité du score d'évaluation de la conformité |
+| Application/compliance | notes | Notes publique | Notes publique relatives à la conformités |
+
+
+##### Objet application/actor
 L'objet **Actor** sert à représenter les informations relative un acteur pour une applications.
 
 | Objet | Id | Nom | Description |
 |:--|:--:|:--:|:--|
-| Applications/actors | role | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application (Responsable métier, référent technique, référent d’hébergement, responsable SSI ...) |
-| Applications/actors | email | Mail de l'acteur | Mail professionnel de contact |
+| Application/actor | role | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application (Responsable métier, référent technique, référent d’hébergement, responsable SSI ...) |
+| Application/actor | email | Mail de l'acteur | Mail professionnel de contact |
+
+
+##### Objet anomaly-notification
+L'objet **Anomaly-notification** sert à représenter les informations relative à un signalement d'anomalie sur les données de l'application.
+
+| Objet | Id | Nom | Description |
+|:--|:--:|:--:|:--|
+| Anomaly-notification | notifier | Mail du notifiant | Mail professionnel de contact de la personne notifiant l’anomalie |
+| Anomaly-notification | description | Description de l'anomalie | Description de l'anomalie pour cette notification |
+| Anomaly-notification | status | Statut de traitement | Statut de traitement : <br> - À suivre ; <br> - Suivi ; <br> - Traité |
+| Anomaly-notification | createdAt | Date de notification | Date de création de la notification |
+| Anomaly-notification | updatedAt | Dernière mise à jour | Date de dernière mise à jour de la notification |
 
 ---

@@ -94,7 +94,7 @@ L'objet **Compliance** sert à représenter les informations relatives aux confo
 | Application/compliance | notes | Notes publique | Notes publique relatives à la conformités |
 
 
-##### Objet application/actor
+### Objet application/actor
 L'objet **Actor** sert à représenter les informations relative un acteur pour une applications.
 
 | Objet | Id | Nom | Description |
@@ -103,7 +103,7 @@ L'objet **Actor** sert à représenter les informations relative un acteur pour 
 | Application/actor | email | Mail de l'acteur | Mail professionnel de contact |
 
 
-##### Objet anomaly-notification
+### Objet anomaly-notification
 L'objet **Anomaly-notification** sert à représenter les informations relative à un signalement d'anomalie sur les données de l'application.
 
 | Objet | Id | Nom | Description |

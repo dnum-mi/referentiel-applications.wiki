@@ -79,7 +79,7 @@ L'objet **Lifecycle** sert à représenter les informations relatives aux diffé
 | Application/lifecycle | status | Statut de vie | Statut indiquant si l'application est : <br>- en construction ; <br>- en production ; <br>- en décommissionnent ; <br>- ou décommissionné |
 
 
-### Objet Application/compliance
+### Objet application/compliance
 L'objet **Compliance** sert à représenter les informations relatives aux conformités d'une applications.
 
 | Objet | Id | Nom | Description |

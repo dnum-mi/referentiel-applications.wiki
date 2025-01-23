@@ -84,7 +84,7 @@ L'objet **Compliance** sert à représenter les informations relatives aux confo
 
 | Objet | Id | Nom | Description |
 |:--|:--:|:--:|:--|
-| Application/compliance | type | Typologie de la conformité | Type de la conformité : <br>- Règlementaire ; <br>- Norme & standard  ; <br>- Politique numérique ; <br>- Contractuelle ; <br>- Sécurité ; <br>- Données personnelles. |
+| Application/compliance | type | Typologie de la conformité | Typologie de la conformité si elle est de type : <br>- règlementaire ; <br>- norme & standard  ; <br>- politique numérique ; <br>- contractuelle ; <br>- sécurité ; <br>- données personnelles. |
 | Application/compliance | name | Nom de la conformité | Nom court de la conformité, par exemples : RGPD, RGAA, CRPA, Homologation SSI ... |
 | Application/compliance | status | Statut de la conformité | Statut de la conformité : <br>- conforme ; <br>- partiellement conforme ; <br>- non conforme ; <br>- ou non concerné. |
 | Application/compliance | validityStart | Début de validité | Date de début de validité pour la conformité. |

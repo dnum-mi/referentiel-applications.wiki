@@ -84,6 +84,6 @@ cluster:
       name: backup-s3 # Secret contenant le AK/SK pour se connecter au bucket S3, créé via SOPS ou Vault
 ```
 
-Attention, après la restauration, l'opérateur cnpg va chercher à sauvegarder ces données (pour cela il va s'appuyer sur sa configuration de backup). Si l'endroit de la sauvegarde n'est pas vide ou non créé, l'opérateur va refuser de restaurer les données.
+**Attention, après la restauration, l'opérateur cnpg va chercher à sauvegarder ces données (pour cela il va s'appuyer sur sa configuration de backup). Si l'endroit de la sauvegarde n'est pas vide ou non créé, l'opérateur va refuser de restaurer les données.**
 
-Une fois la restauration terminée, il faut repasser le cluster en mode standalone.
+Une fois la restauration terminée, repasser le cluster en mode **standalone**.

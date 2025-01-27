@@ -1,3 +1,89 @@
 # Guide opérationnel du référentiel des applications
 
 ## Sauvegarde et restauration de l'application
+
+L'utilisation de l'opérateur (CNPG)[https://cloudnative-pg.io/] ainsi que le chart (helm)[https://artifacthub.io/packages/helm/cloudnative-pg/cluster] correspondant facilitent grandement les opérations de sauvegarde/restauration de la base de données.
+
+CNPG utilise l'utilitaire (pgbarman)[https://pgbarman.org/] pour ces opérations. Dans notre cas les backups se font sur un S3 mis à disposition par le MI avec un bucket pour les environnements hors production et un bucket pour les environnements de production.
+
+### Sauvegarde
+
+Par défaut, l'opérateur met en place un backup complet toutes les 24h, via le déploiement d'un objet de type ScheduledBackup:
+```yaml
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cluster
+    app.kubernetes.io/part-of: cloudnative-pg
+    helm.sh/chart: cluster-0.2.0
+  name: daily-backup
+spec:
+  backupOwnerReference: self
+  cluster:
+    name: my-cluster
+  immediate: true
+  method: barmanObjectStore
+  schedule: 0 0 0 * * *
+```
+
+En plus de ce backup complet, l'opérateur archive les WAL (Write Ahead Log) de postgresql toutes les 5min.
+
+*Note: il est possible de créer un objet de type Backup à la main pour sauvegarder la base avec une opération de maintenance*
+
+La hiérarchie des objets créés dans le bucket S3 est la suivante:
+```txt
+S3://dev-r2/db/cnpg-back/{wals,base}
+
+dev-r2: bucket S3
+db/: chemin sur le bucket où sont stockés les différents clusters
+cnpg-back: nom du cluster cnpg
+wals / base: dossier contenant la sauvegarde des WALS ou de la base entière
+```
+
+La configuration de ces backups s'effectue de la manière suivante (fichier values.yaml correspondant à l'environnement):
+```yaml
+cluster:
+  mode: standalone # Mode par défaut d'un cluster cnpg
+  backups:
+    enabled: true # Active les backups
+    endpointURL: http://api-minio-refapp.app1hp.d436.dev.forge.minint.fr # URL vers le S3
+    s3: # Configuration du S3
+      bucket: *env # Nom du bucket, ici il prend le nom de l'environnement
+      path: "/db" # Chemin général vers les backups des clusters
+    secret:
+      create: false
+      name: backup-s3 # Secret contenant le AK/SK pour se connecter au S3, à créer via SOPS ou Vault
+```
+
+### Restauration
+
+Lors de la création d'un cluster postgresql, il faut définir un mode de fonctionnement du cluster:
+- standalone: mode par défaut pour créer ou mettre à jour un cluster
+- recovery: permet de démarrer le cluster d'après une sauvegarde
+- replica: mode permettant de répliquer un cluster d'après la sauvegarde d'un autre cluster (actif - passif), pas encore fonctionnel
+
+Pour utiliser le mode **recovery** afin de restaurer les données d'un ancien backup il faut, soit remplir les données suivantes dans le fichier values.yaml correspondant à l'environnement que l'on veut restaurer, soit modifier directement ces valeurs dans argoCD
+
+```yaml
+cluster:
+  mode: recovery # Met le cluster en mode recovery
+  recovery:
+    method: "object_store" # Format du backup à restaurer, dans notre cas object_store
+    endpointURL: http://api-minio-refapp.app1hp.d436.dev.forge.minint.fr # URL vers le S3
+    clusterName: cnpg-back # Nom du cluster cnpg
+    pitrTarget: # Permet de restaurer une version plus ancienne, laisser vide pour restaurer la dernière
+      time: "" # Spécifier la date au format RFC3339
+    provider: "s3"
+    s3:
+      bucket: "prod" # Nom du bucket où est stocké le backup
+      path: "/db" # Chemin où sont stockés les différents clusters
+    secret:
+      create: false
+      name: backup-s3 # Secret contenant le AK/SK pour se connecter au bucket S3, créé via SOPS ou Vault
+```
+
+Attention, après la restauration, l'opérateur cnpg va chercher à sauvegarder ces données (pour cela il va s'appuyer sur sa configuration de backup). Si l'endroit de la sauvegarde n'est pas vide ou non créé, l'opérateur va refuser de restaurer les données.
+
+Une fois la restauration terminée, il faut repasser le cluster en mode standalone.

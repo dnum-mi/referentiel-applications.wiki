@@ -87,3 +87,14 @@ cluster:
 **Attention, après la restauration, l'opérateur cnpg va chercher à sauvegarder ces données (pour cela il va s'appuyer sur sa configuration de backup). Si l'endroit de la sauvegarde n'est pas vide ou non créé, l'opérateur va refuser de restaurer les données.**
 
 Une fois la restauration terminée, repasser le cluster en mode **standalone**.
+
+## Accès au S3
+
+Il peut être utile d'avoir un accès graphique à un bucket s3. Pour cela le projet [aws-js-explorer](https://github.com/awslabs/aws-js-s3-explorer/tree/v2-alpha) a été déployé.
+
+Pour s'y connecter, aller sur l'url du S3 et la suffixer de `/explorer/index.html`, puis rentrer les informations de connexion (AK/SK) ainsi que le bucket cible (dans notre cas `refapp-prod`)
+
+![image](https://github.com/user-attachments/assets/c5453719-5058-454b-90f5-f4ddd4a662e6)
+
+Une page s'affiche permettant de naviguer dans le bucket ainsi que télécharger / uploader des fichiers dessus
+![image](https://github.com/user-attachments/assets/9300d7fb-caf5-442f-931d-d868ac99caee)

@@ -4,18 +4,25 @@
 ```mermaid
 
 graph LR;
- client([client])-. Ingress-managed <br> load balancer /api/v2 .->ingress[Ingress];
+ client([client])-. Ingress-managed <br> load balancer /api/v2 / .->ingress[Ingress];
  applications([Applications])-. Ingress-managed <br> load balancer /apim/v2 .->ingress-api[Ingress];
  ingress-->|/api/v2|nestjs[nestjs];
+ ingress-->|/|vuejs[vuejs];
  ingress-api-->|/apim/v2 by token JWT|serviceapim[Krakend];
+
  
  subgraph cluster mutualise NP
  subgraph namespace
   ingress;
   ingress-api;
+  vuejs;
+  nestjs;
+  cnpg-postgresql;
+  
   serviceapim-->|/api/v2|nestjs
   serviceapim-.->pod1[Pod];
   serviceapim-.->pod2[Pod];
+  vuejs-.->pod7[Pod];
   nestjs-.->pod3[Pod]
   nestjs-.->pod4[Pod]
   nestjs-->cnpg-postgresql
@@ -23,18 +30,14 @@ graph LR;
  end
  end
 
- subgraph sso
- keycloak;
- serviceapim-.->keycloak
- end
  
  classDef plain fill:#ddd,stroke:#fff,stroke-width:4px,color:#000;
  classDef k8s fill:#326ce5,stroke:#fff,stroke-width:4px,color:#fff;
  classDef pods fill:#9FC5E8,stroke:#fff,stroke-width:2px,color:#fff;
  classDef cluster fill:#fff,stroke:#bbb,stroke-width:2px,color:#326ce5;
  classDef namespace fill:#fff,stroke:#bbb,stroke-width:4px,color:#cc0000;
- class ingress,ingress-api,serviceapim,nestjs,cnpg-postgresql k8s;
- class pod1,pod2,pod3,pod4,pod5 pods;
+ class ingress,ingress-api,serviceapim,nestjs,vuejs,cnpg-postgresql k8s;
+ class pod1,pod2,pod3,pod4,pod5,pod7 pods;
  class client,applications plain;
  class cluster cluster;
 

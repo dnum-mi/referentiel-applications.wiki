@@ -94,7 +94,7 @@ Il peut être utile d'avoir un accès graphique à un bucket s3. Pour cela le pr
 
 Pour s'y connecter, aller sur l'url du S3 et la suffixer de `/explorer/index.html`, puis rentrer les informations de connexion (AK/SK) ainsi que le bucket cible (dans notre cas `refapp-prod`)
 
-![image](https://github.com/user-attachments/assets/c5453719-5058-454b-90f5-f4ddd4a662e6)
+![image](https://github.com/user-attachments/assets/555aad91-b59d-44a4-808b-6f937734efeb)
 
 Une page s'affiche permettant de naviguer dans le bucket ainsi que télécharger / uploader des fichiers dessus
 ![image](https://github.com/user-attachments/assets/9300d7fb-caf5-442f-931d-d868ac99caee)

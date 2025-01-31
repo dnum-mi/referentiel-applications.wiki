@@ -4,8 +4,8 @@
 ```mermaid
 
 graph LR;
- client([client])-. Ingress-managed <br> load balancer /api/v2 / .->ingress[Ingress];
- applications([Applications])-. Ingress-managed <br> load balancer /apim/v2 .->ingress-api[Ingress];
+ client([client RefApp])-. Ingress-managed <br> load balancer /api/v2 / .->ingress[Ingress];
+ applications([Applications])-. Ingress-managed <br> load balancer /apim/v2 .->ingress-api[Ingress-API];
  ingress-->|/|vuejs[vuejs];
  ingress-api-->|/apim/v2 by token JWT|serviceapim[Krakend];
 
@@ -26,7 +26,7 @@ graph LR;
   nestjs-.->pod3[Pod];
   nestjs-.->pod4[Pod];
   nestjs-->cnpg-postgresql;
-  vuejs -->nestjs;
+  vuejs -->ingress-api;
   cnpg-postgresql-.->pod5[pod];
  end
  end

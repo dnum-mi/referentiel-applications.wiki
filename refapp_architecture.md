@@ -6,7 +6,6 @@
 graph LR;
  client([client])-. Ingress-managed <br> load balancer /api/v2 / .->ingress[Ingress];
  applications([Applications])-. Ingress-managed <br> load balancer /apim/v2 .->ingress-api[Ingress];
- ingress-->|/api/v2|nestjs[nestjs];
  ingress-->|/|vuejs[vuejs];
  ingress-api-->|/apim/v2 by token JWT|serviceapim[Krakend];
 
@@ -22,11 +21,13 @@ graph LR;
   serviceapim-->|/api/v2|nestjs
   serviceapim-.->pod1[Pod];
   serviceapim-.->pod2[Pod];
+  
   vuejs-.->pod7[Pod];
-  nestjs-.->pod3[Pod]
-  nestjs-.->pod4[Pod]
-  nestjs-->cnpg-postgresql
-  cnpg-postgresql-.->pod5[pod]
+  nestjs-.->pod3[Pod];
+  nestjs-.->pod4[Pod];
+  nestjs-->cnpg-postgresql;
+  vuejs -->nestjs;
+  cnpg-postgresql-.->pod5[pod];
  end
  end
 

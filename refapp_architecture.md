@@ -4,11 +4,11 @@
 ```mermaid
 
 graph LR;
- client([client RefApp])-. Ingress-managed <br> load balancer /api/v2 / .->ingress[Ingress];
+ client([client RefApp])-. Ingress-managed <br> load balancer / .->ingress[Ingress];
  applications([Applications])-. Ingress-managed <br> load balancer /apim/v2 .->ingress-api[Ingress-API];
  ingress-->|/|vuejs[vuejs];
  ingress-api-->|/apim/v2 by token JWT|serviceapim[Krakend];
-
+ ingress-api-->|/api|nestjs[nestjs];
  
  subgraph cluster mutualise NP
  subgraph namespace
@@ -18,7 +18,7 @@ graph LR;
   nestjs;
   cnpg-postgresql;
   
-  serviceapim-->|/api/v2|nestjs
+  serviceapim-->|/api|nestjs
   serviceapim-.->pod1[Pod];
   serviceapim-.->pod2[Pod];
   

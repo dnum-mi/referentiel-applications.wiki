@@ -4,8 +4,8 @@
 ```mermaid
 
 graph LR;
- client([client RefApp])-. Ingress-managed <br> load balancer / .->ingress[Ingress];
- applications([Applications])-. Ingress-managed <br> load balancer /apim/v2 .->ingress-api[Ingress-API];
+ client([client RefApp])-. Ingress-managed <br> load balancer / .->ingress[Ingress-Front];
+ applications([Applications])-. Ingress-managed <br> load balancer /apim/v2 .->ingress-api[Ingress-Back];
  ingress-->|/|vuejs[vuejs];
  ingress-api-->|/apim/v2 by token JWT|serviceapim[Krakend];
  ingress-api-->|/api|nestjs[nestjs];

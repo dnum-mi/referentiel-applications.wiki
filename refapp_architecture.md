@@ -13,14 +13,24 @@ C4Context
  
      Person(astreinte, "cadre d astreinte", "consulter la fiche du produit <br> et ses interfaces")
      Person(mpssi,"ssi","maintient les informations <br> d'homologation")
+     Person(brm,"brm","référence une nouvelle application")
   
-     System(b1,"Référentiel des applications")
+     System(b1,"Référentiel des applications","Cartographie du système d'information")
+
      System_Ext(tableur, "tableur collaboratif","grist")
      System_Ext(supervision, "snapvisu","console de supervision")
+     System_Ext(console_dso,"console dso","console <br> cloud pi native")
 
-     Rel(mpssi,b1,"uses")
+     Rel(brm,b1,"enregistre une nouvelle application")
+     Rel(mpssi,b1,"met à jour (date d'homologation, dima, pdma)")
      Rel(astreinte,b1,"consulter")
+     Rel(tableur,b1,"collecter les données du référentiel")
+ 
+     BiRel(b1,console_dso,"automatisation du référencement <br> des applications hébergées <br> sur cloud pi native")
      BiRel(b1,supervision,"uses")
+
+     UpdateElementStyle(brm, $fontColor="red", $lineColor="red", $borderColor="red")
+     UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="2")
      
 }
   
@@ -35,9 +45,11 @@ C4Context
   Enterprise_Boundary(coolCover, "Cartographie SI"){
   Person(astreinte, "cadre d astreinte", "consulter la fiche du produit et ses interfaces")
   Person(mpssi,"ssi","maintient les informations d'homologation")
+  Person(brm,"brm","référence une nouvelle application")
   
   System_Ext(tableur, "tableur collaboratif","grist")
   System_Ext(supervision, "snapvisu","console de supervision")
+  System_Ext(console_dso,"console dso","console <br> cloud pi native")
   
   System_Boundary(b1, "Reférentiel des applications"){
     Container(spa, "UI", "Vue.js", "SPA")
@@ -49,10 +61,11 @@ C4Context
   Rel(astreinte, spa, "consulter", "<br> GET https")
   Rel(supervision,spa, "consulter by id_application", "<br> GET https")
   Rel(astreinte,supervision,"http") 
-  Rel(mpssi,spa,"call","<br>GET, PATCH,<br> PUT <br> https/json")
-  Rel(spa, apim, "call", "<br>GET, PATCH,<br> PUT <br> https/json")
-  Rel(apim, api, "call", "<br>GET, PATCH,<br> PUT <br> https/json")
-  BiRel(tableur, apim, "call", "<br>GET, PATCH,<br> PUT <br> https/json")
+  Rel(mpssi,spa,"","<br>GET, PATCH, PUT <br> https/json")
+  Rel(spa, apim, "", "<br>GET, PATCH, PUT <br> https/json")
+  Rel(apim, api, "", "<br>GET, PATCH, PUT <br> https/json")
+  Rel(api,console_dso,"")
+  BiRel(tableur, apim, "", "<br>GET, PATCH, PUT <br> https/json")
   Rel(api, db, "Read/<br> Write")
 }
 ```

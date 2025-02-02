@@ -9,7 +9,7 @@
 C4Context
   title Cartographie du système d'informations
   
-  Enterprise_Boundary(b0,"Système d'informations"){
+  Enterprise_Boundary(b0,"Cartographie SI"){
  
      Person(astreinte, "cadre d astreinte", "consulter la fiche du produit <br> et ses interfaces")
      Person(mpssi,"ssi","maintient les informations <br> d'homologation")
@@ -32,7 +32,7 @@ C4Context
 C4Context
   title Cartographie du système d'informations
 
-  Enterprise_Boundary(coolCover, "Système d'informations"){
+  Enterprise_Boundary(coolCover, "Cartographie SI"){
   Person(astreinte, "cadre d astreinte", "consulter la fiche du produit et ses interfaces")
   Person(mpssi,"ssi","maintient les informations d'homologation")
   

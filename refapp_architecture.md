@@ -1,5 +1,37 @@
 # Architecture du référentiel des applications
 
+
+## [Modèle C4](https://c4model.com/) : Vue *Context* et *container*
+
+```mermaid
+
+C4Context
+  title Référentiel des applications
+
+  Person(astreinte, "cadre d astreinte", "consulter la fiche du produit et ses interfaces")
+  Person(mpssi,"ssi","maintient les informations d'homologation")
+  
+  System_Ext(tableur, "tableur collaboratif","grist")
+  System_Ext(supervision, "snapvisu","console de supervision")
+  
+  Enterprise_Boundary(coolCover, "Reférentiel des applications©") {
+    Container(spa, "UI", "Vue.js", "SPA")
+    Container(apim, "API Gateway", "Krakend", "<br>Contrôle d'accès <br> aux ressources API")
+    Container(api, "Backend API", "Nest.js", "backend applicatif")
+    ContainerDb(db, "Database", "PostgreSQL", "le point <br> de vérité")
+  }
+
+  Rel(astreinte, spa, "consulter", "<br> GET https")
+  Rel(supervision,spa, "consulter by id_application", "<br> GET https")
+  Rel(astreinte,supervision,"http") 
+  Rel(mpssi,spa,"call","<br>GET, PATCH,<br> PUT <br> https/json")
+  Rel(spa, apim, "call", "<br>GET, PATCH,<br> PUT <br> https/json")
+  Rel(apim, api, "call", "<br>GET, PATCH,<br> PUT <br> https/json")
+  BiRel(tableur, apim, "call", "<br>GET, PATCH,<br> PUT <br> https/json")
+  Rel(api, db, "Read/<br> Write")
+
+```
+
 ## Vue déploiement (draft) 
 ```mermaid
 

@@ -7,7 +7,7 @@
 ```mermaid
 
 C4Context
-  title Référentiel des applications
+  title Cartographie du système d'informations
   
   Enterprise_Boundary(b0,"Système d'informations"){
  
@@ -30,7 +30,7 @@ C4Context
 ```mermaid
 
 C4Context
-  title Référentiel des applications
+  title Cartographie du système d'informations
 
   Enterprise_Boundary(coolCover, "Système d'informations"){
   Person(astreinte, "cadre d astreinte", "consulter la fiche du produit et ses interfaces")

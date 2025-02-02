@@ -3,18 +3,43 @@
 
 ## [Modèle C4](https://c4model.com/) : Vue *Context* et *container*
 
+### Context
+```mermaid
+
+C4Context
+  title Référentiel des applications
+  
+  Enterprise_Boundary(b0,"Système d'informations"){
+ 
+     Person(astreinte, "cadre d astreinte", "consulter la fiche du produit <br> et ses interfaces")
+     Person(mpssi,"ssi","maintient les informations <br> d'homologation")
+  
+     System(b1,"Référentiel des applications")
+     System_Ext(tableur, "tableur collaboratif","grist")
+     System_Ext(supervision, "snapvisu","console de supervision")
+
+     Rel(mpssi,b1,"uses")
+     Rel(astreinte,b1,"consulter")
+     BiRel(b1,supervision,"uses")
+     
+}
+  
+```
+
+### Container
 ```mermaid
 
 C4Context
   title Référentiel des applications
 
+  Enterprise_Boundary(coolCover, "Système d'informations"){
   Person(astreinte, "cadre d astreinte", "consulter la fiche du produit et ses interfaces")
   Person(mpssi,"ssi","maintient les informations d'homologation")
   
   System_Ext(tableur, "tableur collaboratif","grist")
   System_Ext(supervision, "snapvisu","console de supervision")
   
-  Enterprise_Boundary(coolCover, "Reférentiel des applications©") {
+  System_Boundary(b1, "Reférentiel des applications"){
     Container(spa, "UI", "Vue.js", "SPA")
     Container(apim, "API Gateway", "Krakend", "<br>Contrôle d'accès <br> aux ressources API")
     Container(api, "Backend API", "Nest.js", "backend applicatif")
@@ -29,8 +54,10 @@ C4Context
   Rel(apim, api, "call", "<br>GET, PATCH,<br> PUT <br> https/json")
   BiRel(tableur, apim, "call", "<br>GET, PATCH,<br> PUT <br> https/json")
   Rel(api, db, "Read/<br> Write")
-
+}
 ```
+
+
 
 ## Vue déploiement (draft) 
 ```mermaid

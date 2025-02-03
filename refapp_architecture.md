@@ -22,8 +22,8 @@ C4Context
       System_Ext(console_dso,"console dso","console <br> cloud pi native")
      }
 
-     Rel(brm,b1,"enregistre une nouvelle application")
-     Rel(mpssi,b1,"met à jour <br> (date d'homologation, dima, pdma)")
+     Rel(brm,b1,"création")
+     Rel(mpssi,b1,"met à jour <br> date,durée,dima,pdma")
      Rel(astreinte,b1,"consulter")
      Rel(tableur,b1,"collecter les <br> données du référentiel")
  

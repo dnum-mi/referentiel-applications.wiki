@@ -16,7 +16,7 @@ C4Context
      Person(brm,"brm","référence une nouvelle application")
   
      System(b1,"Référentiel des applications","Cartographie <br> du système d'information")
-     System_Boundary(b2,"Système Externe"){
+     System_Boundary(b2,"Systèmes Externes"){
       System_Ext(tableur, "tableur collaboratif","grist")
       System_Ext(supervision, "snapvisu","console de supervision")
       System_Ext(console_dso,"console dso","console <br> cloud pi native")
@@ -55,10 +55,11 @@ C4Context
     Container(api, "Backend API", "Nest.js", "backend applicatif")
     ContainerDb(db, "Database", "PostgreSQL", "le point <br> de vérité")
   }
-
-  System_Ext(supervision, "snapvisu","console de supervision")
-  System_Ext(console_dso,"console dso","console <br> cloud pi native")
-  
+ 
+  System_Boundary(b2,"Systèmes Externes"){
+    System_Ext(supervision, "snapvisu","console de supervision")
+    System_Ext(console_dso,"console dso","console <br> cloud pi native")
+  }
   Rel(astreinte, supervision, "consulter", "<br> GET https")
   Rel(supervision,spa, "consulter par id_application", "<br> GET https")
   Rel(brm,spa,"https") 

@@ -15,11 +15,12 @@ C4Context
      Person(mpssi,"ssi","maintient les informations <br> d'homologation")
      Person(brm,"brm","référence une nouvelle application")
   
-     System(b1,"Référentiel des applications","Cartographie du système d'information")
-
-     System_Ext(tableur, "tableur collaboratif","grist")
-     System_Ext(supervision, "snapvisu","console de supervision")
-     System_Ext(console_dso,"console dso","console <br> cloud pi native")
+     System(b1,"Référentiel des applications","Cartographie <br> du système d'information")
+     System_Boundary(b2,"Système Externe"){
+      System_Ext(tableur, "tableur collaboratif","grist")
+      System_Ext(supervision, "snapvisu","console de supervision")
+      System_Ext(console_dso,"console dso","console <br> cloud pi native")
+     }
 
      Rel(brm,b1,"enregistre une nouvelle application")
      Rel(mpssi,b1,"met à jour <br> (date d'homologation, dima, pdma)")
@@ -50,7 +51,7 @@ C4Context
   
   System_Boundary(b1, "Reférentiel des applications"){
     Container(spa, "UI", "Vue.js", "SPA")
-    Container(apim, "API Gateway", "Krakend", "<br>Contrôle d'accès <br> aux ressources API")
+    Container(apim, "API Gateway", "Krakend", "<br> Contrôle d'accès <br> aux ressources API")
     Container(api, "Backend API", "Nest.js", "backend applicatif")
     ContainerDb(db, "Database", "PostgreSQL", "le point <br> de vérité")
   }
@@ -58,16 +59,14 @@ C4Context
   System_Ext(supervision, "snapvisu","console de supervision")
   System_Ext(console_dso,"console dso","console <br> cloud pi native")
   
-  Rel(astreinte, spa, "consulter", "<br>GET https")
-  Rel(supervision,spa, "consulter par id_application", "<br>GET https")
-  Rel(astreinte,supervision,"https")
+  Rel(astreinte, supervision, "consulter", "<br> GET https")
+  Rel(supervision,spa, "consulter par id_application", "<br> GET https")
   Rel(brm,spa,"https") 
-  Rel(mpssi,spa,"","<br>GET, PATCH, PUT<br>https/json")
-  Rel(spa, apim, "", "<br>GET,PATCH,PUT<br>https/json")
-  Rel(apim, api, "", "<br>GET,PATCH,PUT<br>https/json")
+  Rel(mpssi,spa,"","<br> GET, PATCH, <br> https/json")
+  Rel(spa, apim, "", "<br> POST, GET, PATCH, <br> https/json")
+  Rel(apim, api, "", "<br> POST, GET, PATCH, <br> https/json")
   Rel(api,console_dso,"")
-  BiRel(tableur, apim, "", "<br>GET,PATCH,PUT<br> https/json")
-  Rel(api, db, "Read/<br>Write")
+  Rel(api, db, "Read/ <br> Write")
   
  UpdateElementStyle(brm, $fontColor="red", $lineColor="red", $borderColor="red")
  UpdateRelStyle(brm, spa, $textColor="red", $lineColor="red", $offsetX="5")

@@ -20,16 +20,20 @@ C4Context
       System_Ext(tableur, "tableur collaboratif","grist")
       System_Ext(supervision, "snapvisu","console de supervision")
       System_Ext(console_dso,"console dso","console <br> cloud pi native")
+      System_Ext(itop,"itop","gestion des incidents")
+      System_Ext(iap,"passage2 IAP", "référencement des applications dans passage2")
      }
 
      Rel(brm,b1,"création")
      Rel(mpssi,b1,"met à jour <br> date,durée,dima,pdma")
      Rel(astreinte,b1,"consulter")
      Rel(tableur,b1,"collecter les <br> données du référentiel")
+     Rel(b1,iap,"uses")
  
      BiRel(b1,console_dso,"automatisation du référencement <br> des applications hébergées <br> sur cloud pi native")
      BiRel(b1,supervision,"uses")
-
+     BiRel(b1,itop,"uses")
+     
      UpdateElementStyle(brm, $fontColor="red", $lineColor="red", $borderColor="red")
      UpdateRelStyle(brm, b1, $textColor="red", $lineColor="red", $offsetX="5")
      UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="2")

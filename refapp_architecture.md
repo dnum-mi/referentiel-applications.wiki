@@ -21,7 +21,7 @@ C4Context
       System_Ext(supervision, "snapvisu","console de supervision")
       System_Ext(console_dso,"console dso","console <br> cloud pi native")
       System_Ext(itop,"itop","gestion des incidents")
-      System_Ext(iap,"passage2 IAP", "référencement des applications dans passage2")
+      System_Ext(iap,"SSO (passage2 IAP)", "référencement des applications dans passage2")
      }
 
      Rel(brm,b1,"création")

@@ -2,7 +2,7 @@
 
 ## Sauvegarde et restauration de l'application
 
-L'utilisation de l'opérateur [CNPG](https://cloudnative-pg.io/) ainsi que le chart (helm)[https://artifacthub.io/packages/helm/cloudnative-pg/cluster] correspondant facilitent grandement les opérations de sauvegarde/restauration de la base de données.
+L'utilisation de l'opérateur [CNPG](https://cloudnative-pg.io/) ainsi que le chart [Helm](https://artifacthub.io/packages/helm/cloudnative-pg/cluster) correspondant facilitent grandement les opérations de sauvegarde/restauration de la base de données.
 
 CNPG utilise l'utilitaire [pgbarman](https://pgbarman.org/) pour ces opérations. Dans notre cas les backups se font sur un S3 mis à disposition par le MI avec un bucket pour les environnements hors production et un bucket pour les environnements de production.
 

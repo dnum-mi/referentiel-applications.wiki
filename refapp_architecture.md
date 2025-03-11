@@ -136,6 +136,7 @@ erDiagram
     Application }o--|| Purpose : "A pour finalité"
     Application }o--|| Compliance : "Est en suivi de"
     Application }o--|| Actor : "A pour partie prenante"
+    Actor }o--|| Organization : "Fait partie de"
     Application ||--|| Lifecycle : "A pour moment de vie"
     Application }o--|| Anomaly-notification : "A des signalements sur les données"
 

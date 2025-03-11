@@ -159,8 +159,18 @@ erDiagram
     }
 
     Actor {
-         enum role
-         string email               
+         string firstName
+         string lastName
+         enum type
+         string organisationURL
+         string email   
+    }
+
+    Organization {
+         string urlservice
+         string label
+         string Sigle
+         string parentUrl
     }
 
     Compliance {

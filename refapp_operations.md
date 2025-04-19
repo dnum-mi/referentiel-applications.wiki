@@ -101,7 +101,7 @@ Une page s'affiche permettant de naviguer dans le bucket ainsi que télécharger
 
 # Exemple de Chronogramme de bascule
 
-- Actions à réaliser pour une bascule du site actif (R1) au site passif (R2).
+## Actions à réaliser pour une bascule du site actif (R1) au site passif (R2).
 
 - Bascule à la demande 
 

@@ -105,11 +105,11 @@ Une page s'affiche permettant de naviguer dans le bucket ainsi que télécharger
 
 - Bascule à la demande 
 
-    - pré-conditions:
+    - **pré-conditions**:
         - la version des composants applicatifs (*front-end*,*back-end*,*database*) doivent être identiques; 
         - la console DSO doit être accessible depuis les 2 régions;
         - le site de la R2 est fonctionnel (ingress, services et base de données sont opérationnels)
-    - actions:
+    - **actions**:
         - &#128100;[APPLI]demande de bascule d'accès de région au *bureau de supervision*
         - [Exploitation]changement de DNS (Réseau.
              - conséquence sur l'application accès en lecture seule sur R2 (:question: peut être utile après coup de l'indiquer à l'utilisateur?)

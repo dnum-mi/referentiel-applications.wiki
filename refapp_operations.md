@@ -98,3 +98,23 @@ Pour s'y connecter, aller sur l'url du S3 et la suffixer de `/explorer/index.htm
 
 Une page s'affiche permettant de naviguer dans le bucket ainsi que télécharger / uploader des fichiers dessus
 ![image](https://github.com/user-attachments/assets/9300d7fb-caf5-442f-931d-d868ac99caee)
+
+# Exemple de Chronogramme de bascule
+
+- Actions à réaliser pour une bascule du site actif (R1) au site passif (R2).
+
+- Bascule à la demande 
+
+    - pré-conditions:
+        - la console DSO doit être accessible depuis les 2 sites
+        - le site de la R2 est fonctionnel (ingress, services et base de données sont opérationnels)
+    - actions:
+        - &#128100;[APPLI]demande de bascule de site au *bureau de supervision*
+        - [Exploitation]changement de DNS (Réseau.
+             - conséquence sur l'application accès en lecture seule sur R2 (:question: peut être utile après coup de l'indiquer à l'utilisateur?)
+        - &#128100;[APPLI] Depuis la console DSO accès à argoCD sur R1 et R2
+        - &#128100;[APPLI] arrêt du service ingress sur R1 
+             - valider de l'utilité de cette action 
+        - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**replica**) la base de données R1
+        - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**standalone**) la base de données R2
+        - &#128100;[APPLI] informer le BS que l'application a basculé sur R2.

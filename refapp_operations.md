@@ -117,4 +117,4 @@ Une page s'affiche permettant de naviguer dans le bucket ainsi que télécharger
              - valider de l'utilité de cette action 
         - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**replica**) la base de données R1
         - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**standalone**) la base de données R2
-        - &#128100;[APPLI] informer le BS que l'application a basculé sur R2.
+        - &#128100;[APPLI] informer le *bureau de supervision* que l'application a basculé sur R2.

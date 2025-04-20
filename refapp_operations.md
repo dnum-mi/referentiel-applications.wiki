@@ -111,11 +111,11 @@ Une page s'affiche permettant de naviguer dans le bucket ainsi que télécharger
         - le site de la R2 est fonctionnel (ingress, services et base de données sont opérationnels)
     - **actions**:
         - &#128100;[APPLI]demande de bascule d'accès de région au *bureau de supervision*
-        - [Exploitation]changement de DNS (Réseau.
+        - [Exploitation]changement de DNS (équipe réseau).
              - conséquence sur l'application accès en lecture seule sur R2 (:question: peut être utile après coup de l'indiquer à l'utilisateur?)
         - &#128100;[APPLI] Depuis la console DSO accès à argoCD sur R1 et R2
         - &#128100;[APPLI] arrêt du service ingress sur R1 
              - valider de l'utilité de cette action 
-        - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**replica**) la base de données R1
-        - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**standalone**) la base de données R2
+        - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**replica**) de la base de données R1
+        - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**standalone**) de la base de données R2
         - &#128100;[APPLI] informer le *bureau de supervision* que l'application a basculé sur R2.

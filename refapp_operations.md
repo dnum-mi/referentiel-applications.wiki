@@ -105,17 +105,21 @@ Une page s'affiche permettant de naviguer dans le bucket ainsi que télécharger
 
 - Bascule à la demande 
 
-    - **pré-conditions**:
-        - la version des composants applicatifs (*front-end*,*back-end*,*database*) doivent être identiques; 
-        - la console DSO doit être accessible depuis les 2 régions;
-        - le site de la R2 est fonctionnel (ingress, services et base de données sont opérationnels)
-    - **actions**:
-        - &#128100;[APPLI]demande de bascule d'accès de région au *bureau de supervision*
-        - [Exploitation]changement de DNS (équipe réseau).
-             - conséquence sur l'application accès en lecture seule sur R2 (:question: peut être utile après coup de l'indiquer à l'utilisateur?)
+  - **pré-conditions**:
+    - **Il est admis que l'infrastructure d'hébergement est active et disponible sur la région de bascule.**
+    - **la console DSO doit être accessible depuis les 2 régions**
+    - la version des composants applicatifs (*front-end*,*back-end*,*database*) doivent être identiques
+        - Au niveau de la base de données cela nécessite une remontée d'informations indiquant que les bases de données sur le site R1 et R2 sont identiques.
+    - l'application sur le  site de la région R2 est fonctionnelle (ingress, services et base de données sont opérationnels)
+    - l'application instanciée sur les 2 régions est totalement supervisée (*G2R2, G2R1*)
+  - **actions**:
+    - &#128100; devops
         - &#128100;[APPLI] Depuis la console DSO accès à argoCD sur R1 et R2
-        - &#128100;[APPLI] arrêt du service ingress sur R1 
-             - valider de l'utilité de cette action 
         - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**replica**) de la base de données R1
         - &#128100;[APPLI] le devops bascule manuellement le mode du cluster (**standalone**) de la base de données R2
-        - &#128100;[APPLI] informer le *bureau de supervision* que l'application a basculé sur R2.
+            - conséquence sur l'application :
+                - accès en lecture seule de la base données sur R1
+                - l'utilisateur constate sur le bandeau de l'application que l'accès aux données s'effectue en lecture seule
+        - &#128100;[APPLI] le devops demande la changement de DNS ([EXPLOITATION]équipe réseau / H24).
+    - &#128100; réseau
+        - [EXPLOITATION] effectue le changement de DNS (**attention au délai de propagation du DNS**)

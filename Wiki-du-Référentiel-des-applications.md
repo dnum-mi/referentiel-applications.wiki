@@ -26,7 +26,7 @@ todo: ecrire une description du projet
 
 ### Technologies Utilisées
 - **Langages** : typescript, nodejs
-- **Frameworks** :  vue.js 3/dsfr, [nestjs](https://docs.nestjs.com/), [prisma](https://www.prisma.io/)
+- **Frameworks** :  [vue.js 3/dsfr](https://vue-ds.fr/), [nestjs](https://docs.nestjs.com/), [prisma](https://www.prisma.io/)
 - **Base de données** : [CloudNativePG](https://cloudnative-pg.io/) <-> Postgresql
 - **Outils** : Docker, Git
 

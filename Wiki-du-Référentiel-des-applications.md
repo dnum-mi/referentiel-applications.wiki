@@ -26,7 +26,7 @@ todo: ecrire une description du projet
 
 ### Technologies Utilisées
 - **Langages** : typescript, nodejs
-- **Frameworks** :  vue, nestjs
+- **Frameworks** :  vue.js 3/dsfr, nestjs, prisma
 - **Outils** : Docker, Git
 
 ### Diagrammes ou Schémas

@@ -1,0 +1,11 @@
+# Dashboard
+
+Les dashboard grafana concerne la mesure d'audience et les métriques techniques.
+
+## Mesure d'audience
+
+Le produit Matomo est utilisé on-prem afin de mesurer l'usage de l'application du point de vue de l'utilisateur
+
+## métriques techniques
+
+Les métriques sont accessibles on-prem depuis le grafana (dashboard). Les modèles sont référencés sous le [git d'infrastructure](https://github.com/dnum-mi/referentiel-applications-infra/tree/main/dashboard)

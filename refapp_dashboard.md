@@ -8,4 +8,4 @@ Le produit [Matomo](https://qualification.stats-audiences.minint.fr/) est utilis
 
 ## Métriques techniques
 
-Les métriques sont accessibles on-prem depuis le grafana (dashboard). Les modèles sont référencés sous le [git d'infrastructure](https://github.com/dnum-mi/referentiel-applications-infra/tree/main/dashboard)
+Les métriques sont accessibles on-prem depuis le dashboard grafana. Les modèles sont référencés sous le [git d'infrastructure](https://github.com/dnum-mi/referentiel-applications-infra/tree/main/dashboard)

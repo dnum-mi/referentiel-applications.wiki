@@ -225,25 +225,17 @@ L'objet **Lifecycle** sert à représenter les informations relatives aux diffé
 ### Objet application/compliance
 L'objet **Compliance** sert à représenter les informations relatives aux conformités d'une applications.
 
-| Objet | Id | Nom | Description |
-|:--|:--:|:--:|:--|
-| Application/compliance | type | Typologie de la conformité | Typologie de la conformité si elle est de type : <br>- règlementaire ; <br>- norme & standard  ; <br>- politique numérique ; <br>- contractuelle ; <br>- sécurité ; <br>- données personnelles. |
-| Application/compliance | name | Nom de la conformité | Nom court de la conformité, par exemples : RGPD, RGAA, CRPA, Homologation SSI ... |
-| Application/compliance | status | Statut de la conformité | Statut de la conformité : <br>- conforme ; <br>- partiellement conforme ; <br>- non conforme ; <br>- ou non concerné. |
-| Application/compliance | validityStart | Début de validité | Date de début de validité pour la conformité. |
-| Application/compliance | validityEnd | Fin de validité |  Date de fin de validité pour la conformité. |
-| Application/compliance | scoreValue | Score de conformité | Score d'évaluation de la conformité. |
-| Application/compliance | scoreUnit | Unité du score de conformité | Unité du score d'évaluation de la conformité. |
-| Application/compliance | notes | Notes publique | Notes publique relatives à la conformités. |
+La re-spécification est en cours dans l'issue [707](https://github.com/dnum-mi/referentiel-applications/issues/707)
 
 
 ### Objet application/actor
-L'objet **Actor** sert à représenter les informations relative un acteur pour une applications.
+L'objet **Actors** sert à représenter les informations relative un acteur pour une applications.
 
 | Objet | Id | Nom | Description |
 |:--|:--:|:--:|:--|
-| Application/actor | role | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application, par exemples : Responsable métier, référent technique, référent d’hébergement, responsable SSI ... |
-| Application/actor | email | Mail de l'acteur | Mail professionnel de contact. |
+| Application/actors | Type d'acteur | Rôle de l’acteur | Rôle jouer par l'acteur dans le cadre de l'application, par exemples : Responsable métier, référent technique, référent d’hébergement, responsable SSI ... |
+| Application/actors | email | Mail de l'acteur | Mail professionnel de contact. |
+| Application/actors | Organisation | Organisation de rattachement de l'acteur| [Réferentiel DILA](https://www.data.gouv.fr/fr/dataservices/api-annuaire-de-ladministration-et-des-services-publics/) |
 
 
 ### Objet anomaly-notification

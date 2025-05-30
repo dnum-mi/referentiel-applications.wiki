@@ -131,7 +131,7 @@ graph LR;
 
 ![erd-diagram](https://github.com/user-attachments/assets/47e79215-4eb0-4ebb-bdff-74dc0c4332ae)
 
-Avant prise en compte de la gestion des conformités [#707]((https://github.com/dnum-mi/referentiel-applications/issues/707))
+Avant prise en compte de la gestion des conformités [#707](https://github.com/dnum-mi/referentiel-applications/issues/707)
 
 
 ```mermaid

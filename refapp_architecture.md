@@ -209,7 +209,6 @@ L'objet **Application** sert à représenter les informations relatives à une a
 | Application | label | Nom complet | Nom complet de l'application - C'est le champ utilisé pour la recherche. |
 | Application | shortName | Nom abrégé | Nom abrégé de l'application. |
 | Application | description | Description | Description publique de l'application et de son contexte. |
-| Application | parentId | Relation | Relation vers une application. |
 | Application | tags | Tags | Liste d'annotations par tags courts. | 
 | Application | purposes | Finalités | Liste des finalités du métier pour l’application, en quelques mots. |
 

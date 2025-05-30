@@ -4,7 +4,7 @@ Les dashboard grafana concerne la mesure d'audience et les métriques techniques
 
 ## Mesure d'audience
 
-Le produit Matomo est utilisé on-prem afin de mesurer l'usage de l'application du point de vue de l'utilisateur
+Le produit [Matomo](https://qualification.stats-audiences.minint.fr/) est utilisé on-prem afin de mesurer l'usage de l'application du point de vue de l'utilisateur.
 
 ## métriques techniques
 

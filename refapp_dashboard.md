@@ -1,6 +1,6 @@
 # Dashboard
 
-Les dashboard grafana concerne la mesure d'audience et les métriques techniques.
+Les dashboard concernent la mesure d'audience et les métriques techniques.
 
 ## Mesure d'audience
 

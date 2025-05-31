@@ -56,11 +56,10 @@ L'objet **Anomaly-notification** sert à représenter les informations relative 
 
 ### Objet `ExternalRessource`
 
-| Colonne | Type | Not Null | PK | FK |
-|:---------|:------:|:-----------:|:----:|:----:|
-| id | text | ✅ |  |  |
-| link | text | ✅ |  |  |
-| description | text |  |  |  |
-| type | ExternalRessourceType * | ✅ |  |  |
-| applicationId | text | ✅ |  |  |
-| CONSTRAINT | ExternalRessource_applicationId_fkey * |  | ✅ |  |
+|Objet| Colonne | Type | Not Null | Description
+|:--|:---------:|:------:|:-----------:|:----:|
+|ExternalRessource| id | text | ✅ |  |
+|ExternalRessource| link | text | ✅ |  |
+|ExternalRessource| description | text |  |  |
+|ExternalRessource| type | ExternalRessourceType * | ✅ |  |
+|ExternalRessource| applicationId | text | ✅ |  |

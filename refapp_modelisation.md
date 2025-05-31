@@ -53,3 +53,14 @@ L'objet **Anomaly-notification** sert à représenter les informations relative 
 | Anomaly-notification | status | Statut de traitement | Statut de traitement : <br> - À suivre ; <br> - Suivi ; <br> - Traité. |
 | Anomaly-notification | createdAt | Date de notification | Date de création de la notification. |
 | Anomaly-notification | updatedAt | Dernière mise à jour | Date de dernière mise à jour de la notification. |
+
+### Objet `ExternalRessource`
+
+| Colonne | Type | Not Null | PK | FK |
+|:---------|:------:|:-----------:|:----:|:----:|
+| id | text | ✅ |  |  |
+| link | text | ✅ |  |  |
+| description | text |  |  |  |
+| type | ExternalRessourceType * | ✅ |  |  |
+| applicationId | text | ✅ |  |  |
+| CONSTRAINT | ExternalRessource_applicationId_fkey * |  | ✅ |  |

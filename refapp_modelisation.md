@@ -28,7 +28,7 @@ L'objet **Lifecycle** sert à représenter les informations relatives aux diffé
 
 
 ### Objet application/compliance
-L'objet **Compliance** sert à représenter les informations relatives aux conformités d'une applications.
+L'objet **Compliance** permet de représenter les informations relatives aux conformités d'une applications.
 
 La re-spécification est en cours dans l'issue [707](https://github.com/dnum-mi/referentiel-applications/issues/707)
 

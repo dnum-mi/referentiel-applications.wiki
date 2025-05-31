@@ -16,7 +16,7 @@ Colonne | Type | Not Null | Description
 | type | ExternalRessourceType * | ✅ |  |
 | applicationId | text | ✅ |  |
 
-#### Table `Hosting`
+#### `Hosting`
 
 | Colonne | Type | Not Null | PK | FK |
 |---------|------|-----------|----|----|
@@ -27,7 +27,7 @@ Colonne | Type | Not Null | Description
 | CONSTRAINT | Hosting_applicationId_fkey * |  | ✅ |  |
 | CONSTRAINT | Hosting_hostingOptionId_fkey * |  | ✅ |  |
 
-#### Table `HostingOption`
+#### `HostingOption`
 
 | Colonne | Type | Not Null | PK | FK |
 |---------|------|-----------|----|----|
@@ -38,7 +38,7 @@ Colonne | Type | Not Null | Description
 | platform | text | ✅ |  |  |
 | provider | text | ✅ |  |  |
 
-#### Table `Organization`
+#### `Organization`
 
 | Colonne | Type | Not Null | PK | FK |
 |---------|------|-----------|----|----|
@@ -49,7 +49,7 @@ Colonne | Type | Not Null | Description
 | parentId | text |  |  |  |
 | CONSTRAINT | Organization_parentId_fkey * |  | ✅ |  |
 
-#### Table `actorTypes`
+#### `actorTypes`
 
 | Colonne | Type | Not Null | PK | FK |
 |---------|------|-----------|----|----|
@@ -58,7 +58,7 @@ Colonne | Type | Not Null | Description
 | label | text | ✅ |  |  |
 | description | text |  |  |  |
 
-#### Table `actors`
+#### `actors`
 
 | Colonne | Type | Not Null | PK | FK |
 |---------|------|-----------|----|----|
@@ -167,7 +167,7 @@ Colonne | Type | Not Null | Description
 | CONSTRAINT | labels_applicationId_fkey * |  |  |  |
 | CONSTRAINT | labels_metadataId_fkey * |  |  |  |
 
-###  `metadata`
+####  `metadata`
 
 | Colonne | Type | Not Null | PK | FK |
 |---------|------|-----------|----|----|
@@ -182,7 +182,7 @@ Colonne | Type | Not Null | Description
 | CONSTRAINT | metadata_dataOwnerId_fkey * |  |  |  |
 | CONSTRAINT | metadata_updatedById_fkey * |  |  |  |
 
-### `users`
+#### `users`
 
 | Colonne | Type | Not Null | PK | FK |
 |---------|------|-----------|----|----|

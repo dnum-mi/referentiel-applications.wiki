@@ -29,14 +29,14 @@ Colonne | Type | Not Null | Description
 
 #### `HostingOption`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| room | text |  |  |  |
-| building | text |  |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text | ✅ |  | 
+| room | text |  |  | 
+| building | text |  |  |  
 | site | text | ✅ |  |  |
-| platform | text | ✅ |  |  |
-| provider | text | ✅ |  |  |
+| platform | text | ✅ |  | 
+| provider | text | ✅ |  | 
 
 #### `Organization`
 

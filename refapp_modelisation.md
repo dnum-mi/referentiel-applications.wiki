@@ -8,8 +8,10 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `applications`
 
+- **description** : **Liste des applications ou services socles d'une entreprise ou une administration**
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ | Identifiant technique |  
 | label | text | ✅ |  nom de l'application |  
 | shortName | text |  | nom court de l'application / sigle |  
@@ -27,16 +29,21 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `Organization`
 
+- **description** : **liste des organisations pour des applications gérées dans l'entreprise ou l'administration**
+- :information_source: en l'état la gestion des organisations se base sur le référentiel de la [DILA](https://www.data.gouv.fr/fr/dataservices/api-annuaire-de-ladministration-et-des-services-publics/) 
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |  
-| label | text | ✅ |  |  
+| label | text | ✅ | nom de l'organisation (jusqu'au bureau) |  
 | url | text |  |  |  
-| sigle | text |  |  |  
+| sigle | text |  |*non présent dans le référentiel de la dila*  |  
 | parentId | text |  |  |  
 | CONSTRAINT | Organization_parentId_fkey * |  |  |  
 
 #### `actors`
+
+- **description** : **un acteur est une partie prenante dans la construction et le maintien opérationnel du produit numérique (application ou service socle)**
 
 | Colonne | Type | Not Null | Description |
 |---------|------|-----------|----|
@@ -45,8 +52,8 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | organizationId | text |  |  identifiant technique de l'organisation|  
 | applicationId | text |  | identifiant technique de l'application |  
 | email | text |  | courriel personnel ou boite fonctionnelle |  
-| firstname | text |  |  prénom d'une personne|  
-| lastname | text |  |  nom d'une personne|  
+| firstname | text |  |  prénom de l'acteur|  
+| lastname | text |  |  nom de l'acteur|  
 | actorTypeId | text |  | type d'acteur |  
 | *CONSTRAINT* | *actors_pkey * |  |  |  
 | *CONSTRAINT* | *actors_actorTypeId_fkey * |  |  |  
@@ -56,14 +63,16 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `actorTypes`
 
+- **description** : **les types d'acteurs référencés à ce jour**
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |  
 | code¹ | text |  |  code du type d'acteur |  
 | label¹ | text | ✅ |  libellé du type d'acteur |  
 | description¹ | text |  |  précision sur le libellé si nécécssaire |  
 
-[1] : **Précision sur le libellé sur le type d'acteur**
+[1] : **Précision pour le libellé du type d'acteur**
 
 | code | label | description|
 |:---|:---:|:---:|
@@ -85,10 +94,10 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `Hosting`
 
-**Lieu d'hébergement d'une applications**
+- **description**: **Lieu d'hébergement d'une applications*
 
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |  
 | label | text |  | nom  |  
 | applicationId | text | ✅ |  identifiant technique de l'application|  
@@ -98,9 +107,11 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `HostingOption`
 
-**référentiel des sites d'hébergement**
+- **description**: **référentiel des sites d'hébergement**
+- :information_source: **La liste des sites/types d'hébergement est sur [resana](https://resana.numerique.gouv.fr/public/perimetre/consulter/602333?information=31254501)**.
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  | 
 | room | text |  | pièces (un sous ensemble d'un bâtiment) | 
 | building | text |  |  bâtiment |  
@@ -108,15 +119,16 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | platform | text | ✅ | type de plateforme | 
 | provider | text | ✅ | fournisseurs d'hébergement| 
 
-:information_source: **La liste des sites/types d'hébergement est sur [resana](https://resana.numerique.gouv.fr/public/perimetre/consulter/602333?information=31254501)**.
 
 #### `anomalyNotification`
 
+- **description**: **informer d'une information erronée ou une précision à apporter sur une application ou service socle**
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:--------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |  
-| applicationId | text | ✅ |  |  
-| notifierId | text | ✅ |  |  
+| applicationId | text | ✅ | identifiant technique de l'application |  
+| notifierId | text | ✅ | identifiant technique SSO de l'utilisateur d'une application |  
 | description | text | ✅ |  |  
 | status | AnomalyNotificationStatus * |  |  |  
 | createdAt | timestamp(3) * |  |  |  
@@ -126,8 +138,10 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `anomalyNotificationHistory`
 
+- **description** :
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |  
 | issueNotificationId | text | ✅ |  |  
 | action | text | ✅ |  |  
@@ -137,12 +151,14 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `compliances`
 
-:warning: **La table est en cours de reconstruction (cf. [issue #707](https://github.com/dnum-mi/referentiel-applications/issues/707)**
+- :warning: **La table est en cours de reconstruction (cf. [issue #707](https://github.com/dnum-mi/referentiel-applications/issues/707)**
 
 #### `events`
 
+- **description** :
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |  
 | start | date |  |  |  
 | end | date |  |  |  
@@ -156,12 +172,14 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `labels`
 
+- **description** : **recense l'ensemble des autres libellés alternatifs d'une application ou d'un service socle**
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |  
-| source | text | ✅ |  |  
-| value | text |  |  |  
-| shortname | text |  |  |  
+| source | text | ✅ | indique la source de l'information |  
+| value | text |  | code |  
+| shortname | text |  | valeur |  
 | metadataId | text | ✅ |  |  
 | applicationId | text | ✅ |  |  
 | *CONSTRAINT* | *labels_pkey* * |  |  |  
@@ -170,8 +188,10 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 ####  `metadata`
 
+- **description** :
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |  
 | createdAt | timestamp(3) * |  |  |  
 | updatedAt | timestamp(3) * |  |  |  
@@ -197,13 +217,15 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `ExternalRessource`
 
+-- *description** : **identifie les liens externes associées à une application ou service socle (ex: document, service)**
+
 Colonne | Type | Not Null | Description
 |:--|:------:|:-----------:|:----:|
 | id | text (UUID) | ✅ |  |
-| link | text | ✅ |  |
+| link | text | ✅ |  lien url des documents externes|
 | description | text |  |  |
 | type | ExternalRessourceType * | ✅ |  |
-| applicationId | text | ✅ |  |
+| applicationId | text | ✅ | identifiant technique de l'application |
 
 
 ### Objets

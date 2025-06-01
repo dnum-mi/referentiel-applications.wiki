@@ -105,6 +105,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | platform | text | ✅ |  | 
 | provider | text | ✅ |  | 
 
+La liste des types d'hébergement sont sur [resana](https://resana.numerique.gouv.fr/public/perimetre/consulter/602333?information=31254501).
 
 #### `anomalyNotification`
 

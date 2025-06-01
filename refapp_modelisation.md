@@ -20,12 +20,18 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | purposes | text |  | liste des objectifs d'une application  |  
 | tags | text |  |  *tag* d'informations qui peut être partagée avec d'autres applications (ex: IA, API,...)|
 | metadataId | text | ✅ |  |  
-| ownerId | text | ✅ | Identifiant technique sso de l'utilisateurs de l'applications |  
-| targetPopulations | text |  | agents ou citoyens utilisateurs de l'applications |  
-| priorityRestart | priorityRestart * |  | priorité de rédémarrage allant de R0 à R5 |  
+| ownerId | text | ✅ | Identifiant technique sso de l'utilisateur de l'application |  
+| targetPopulations | text |  | agents ou citoyens utilisateurs de l'application |  
+| priorityRestart | priorityRestart * |  | priorité de redémarrage allant de R0 à R5 |  
 | *CONSTRAINT* | *applications_pkey* * |  |  |  
 | *CONSTRAINT* | *applications_metadataId_fkey* * |  |  | 
 | *CONSTRAINT* | *applications_ownerId_fkey* * |  |  |  
+
+- **écran associé** :
+
+![image](https://github.com/user-attachments/assets/7d365157-5d6e-4a0a-8e51-3ac44ec74388)
+
+
 
 #### `Organization`
 
@@ -59,6 +65,10 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | *CONSTRAINT* | *actors_actorTypeId_fkey * |  |  |  
 | *CONSTRAINT* | *actors_applicationId_fkey * |  |  |  
 | *CONSTRAINT* | *actors_organizationId_fkey * |  |  |  
+
+- **écran associé** :
+
+![image](https://github.com/user-attachments/assets/cce8e858-aa5d-43ec-8891-d8940720c178)
 
 
 #### `actorTypes`
@@ -219,7 +229,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `ExternalRessource`
 
--- **description** : **identifie les liens externes associées à une application ou service socle (ex: document, service)**
+- **description** : **identifie les liens externes associées à une application ou service socle (ex: document, service)**
 
 Colonne | Type | Not Null | Description
 |:--|:------:|:-----------:|:----:|
@@ -228,6 +238,10 @@ Colonne | Type | Not Null | Description
 | description | text |  |  |
 | type | ExternalRessourceType * | ✅ |  |
 | applicationId | text | ✅ | identifiant technique de l'application |
+
+- **écran associé** : 
+
+![image](https://github.com/user-attachments/assets/a38bd6ea-672e-4802-9a90-6df4a0b07e60)
 
 
 :warning: **La définition des objets est en reconstruction**

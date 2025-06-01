@@ -10,7 +10,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 Colonne | Type | Not Null | Description
 |:--|:------:|:-----------:|:----:|
-| id | text | ✅ |  |
+| id | text (UUID) | ✅ |  |
 | link | text | ✅ |  |
 | description | text |  |  |
 | type | ExternalRessourceType * | ✅ |  |
@@ -18,20 +18,20 @@ Colonne | Type | Not Null | Description
 
 #### `Hosting`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| label | text |  |  |  |
-| applicationId | text | ✅ |  |  |
-| hostingOptionId | text |  |  |  |
-| CONSTRAINT | Hosting_applicationId_fkey * |  | ✅ |  |
-| CONSTRAINT | Hosting_hostingOptionId_fkey * |  | ✅ |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| label | text |  |  |  
+| applicationId | text | ✅ |  |  
+| hostingOptionId | text |  |  |  
+| CONSTRAINT | Hosting_applicationId_fkey * |  | ✅ |  
+| CONSTRAINT | Hosting_hostingOptionId_fkey * |  | ✅ |  
 
 #### `HostingOption`
 
 | Colonne | Type | Not Null | Description |
 |---------|------|-----------|----|
-| id | text | ✅ |  | 
+| id | text (UUID) | ✅ |  | 
 | room | text |  |  | 
 | building | text |  |  |  
 | site | text | ✅ |  |  |
@@ -40,158 +40,158 @@ Colonne | Type | Not Null | Description
 
 #### `Organization`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| label | text | ✅ |  |  |
-| url | text |  |  |  |
-| sigle | text |  |  |  |
-| parentId | text |  |  |  |
-| CONSTRAINT | Organization_parentId_fkey * |  | ✅ |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| label | text | ✅ |  |  
+| url | text |  |  |  
+| sigle | text |  |  |  
+| parentId | text |  |  |  
+| CONSTRAINT | Organization_parentId_fkey * |  | ✅ |  
 
 #### `actorTypes`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| code | text |  |  |  |
-| label | text | ✅ |  |  |
-| description | text |  |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| code | text |  |  |  
+| label | text | ✅ |  |  
+| description | text |  |  |  
 
 #### `actors`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
 | role | text |  |  |  |
-| organizationId | text |  |  |  |
-| applicationId | text |  |  |  |
-| email | text |  |  |  |
-| firstname | text |  |  |  |
-| lastname | text |  |  |  |
-| actorTypeId | text |  |  |  |
-| CONSTRAINT | actors_pkey * |  |  |  |
-| CONSTRAINT | actors_actorTypeId_fkey * |  |  |  |
-| CONSTRAINT | actors_applicationId_fkey * |  |  |  |
-| CONSTRAINT | actors_organizationId_fkey * |  |  |  |
+| organizationId | text |  |  |  
+| applicationId | text |  |  |  
+| email | text |  |  |  
+| firstname | text |  |  |  
+| lastname | text |  |  |  
+| actorTypeId | text |  |  |  
+| CONSTRAINT | actors_pkey * |  |  |  
+| CONSTRAINT | actors_actorTypeId_fkey * |  |  |  
+| CONSTRAINT | actors_applicationId_fkey * |  |  |  
+| CONSTRAINT | actors_organizationId_fkey * |  |  |  
 
 #### `anomalyNotification`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| applicationId | text | ✅ |  |  |
-| notifierId | text | ✅ |  |  |
-| description | text | ✅ |  |  |
-| status | AnomalyNotificationStatus * | ✅ |  |  |
-| createdAt | timestamp(3) * |  |  |  |
-| updatedAt | timestamp(3) * |  |  |  |
-| CONSTRAINT | anomalyNotification_applicationId_fkey * |  | ✅ |  |
-| CONSTRAINT | anomalyNotification_notifierId_fkey * |  | ✅ |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| applicationId | text | ✅ |  |  
+| notifierId | text | ✅ |  |  
+| description | text | ✅ |  |  
+| status | AnomalyNotificationStatus * | ✅ |  |  
+| createdAt | timestamp(3) * |  |  |  
+| updatedAt | timestamp(3) * |  |  |  
+| CONSTRAINT | anomalyNotification_applicationId_fkey * |  | ✅ |  
+| CONSTRAINT | anomalyNotification_notifierId_fkey * |  | ✅ |  
 
 #### `anomalyNotificationHistory`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| issueNotificationId | text | ✅ |  |  |
-| action | text | ✅ |  |  |
-| status | AnomalyNotificationStatus * | ✅ |  |  |
-| date | timestamp(3) * |  |  |  |
-| CONSTRAINT | anomalyNotificationHistory_issueNotificationId_fkey * |  | ✅ |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| issueNotificationId | text | ✅ |  |  
+| action | text | ✅ |  |  
+| status | AnomalyNotificationStatus * | ✅ |  |  
+| date | timestamp(3) * |  |  |  
+| CONSTRAINT | anomalyNotificationHistory_issueNotificationId_fkey * |  | ✅ |  
 
 #### `applications`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| label | text | ✅ |  |  |
-| shortName | text |  |  |  |
-| logo | text |  |  |  |
-| description | text | ✅ |  |  |
-| purposes | text |  |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| label | text | ✅ |  |  
+| shortName | text |  |  |  
+| logo | text |  |  |  
+| description | text | ✅ |  |  
+| purposes | text |  |  |  
 | tags | text |  |  |  |
-| metadataId | text | ✅ |  |  |
-| ownerId | text | ✅ |  |  |
-| targetPopulations | text |  |  |  |
-| priorityRestart | priorityRestart * |  |  |  |
-| CONSTRAINT | applications_pkey * |  |  |  |
-| CONSTRAINT | applications_metadataId_fkey * |  |  |  |
-| CONSTRAINT | applications_ownerId_fkey * |  |  |  |
+| metadataId | text | ✅ |  |  
+| ownerId | text | ✅ |  |  
+| targetPopulations | text |  |  |  
+| priorityRestart | priorityRestart * |  |  |  
+| CONSTRAINT | applications_pkey * |  |  |  
+| CONSTRAINT | applications_metadataId_fkey * |  |  | 
+| CONSTRAINT | applications_ownerId_fkey * |  |  |  
 
 #### `compliances`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| type | ComplianceType * | ✅ |  |  |
-| name | text | ✅ |  |  |
-| status | ComplianceStatus * | ✅ |  |  |
-| validityStart | timestamp(3) * |  |  |  |
-| validityEnd | timestamp(3) * |  |  |  |
-| scoreValue | text |  |  |  |
-| scoreUnit | text |  |  |  |
-| notes | text |  |  |  |
-| metadataId | text |  |  |  |
-| applicationId | text |  |  |  |
-| CONSTRAINT | compliances_pkey * |  |  |  |
-| CONSTRAINT | compliances_applicationId_fkey * |  |  |  |
-| CONSTRAINT | compliances_metadataId_fkey * |  |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  |
+| type | ComplianceType * | ✅ |  |  
+| name | text | ✅ |  |  
+| status | ComplianceStatus * | ✅ |  |  
+| validityStart | timestamp(3) * |  |  |  
+| validityEnd | timestamp(3) * |  |  |  
+| scoreValue | text |  |  |  
+| scoreUnit | text |  |  |  
+| notes | text |  |  |  
+| metadataId | text |  |  |  
+| applicationId | text |  |  |  
+| CONSTRAINT | compliances_pkey * |  |  |  
+| CONSTRAINT | compliances_applicationId_fkey * |  |  |  
+| CONSTRAINT | compliances_metadataId_fkey * |  |  |  
 
 #### `events`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| start | date |  |  |  |
-| end | date |  |  |  |
-| type | EventType * | ✅ |  |  |
-| description | character * |  |  |  |
-| metadataId | text | ✅ |  |  |
-| applicationId | text | ✅ |  |  |
-| CONSTRAINT | events_pkey * |  |  |  |
-| CONSTRAINT | events_applicationId_fkey * |  |  |  |
-| CONSTRAINT | events_metadataId_fkey * |  |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| start | date |  |  |  
+| end | date |  |  |  
+| type | EventType * | ✅ |  |  
+| description | character * |  |  |  
+| metadataId | text | ✅ |  |  
+| applicationId | text | ✅ |  |  
+| CONSTRAINT | events_pkey * |  |  |  
+| CONSTRAINT | events_applicationId_fkey * |  |  |  
+| CONSTRAINT | events_metadataId_fkey * |  |  |  
 
 #### `labels`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| source | text | ✅ |  |  |
-| value | text |  |  |  |
-| shortname | text |  |  |  |
-| metadataId | text | ✅ |  |  |
-| applicationId | text | ✅ |  |  |
-| CONSTRAINT | labels_pkey * |  |  |  |
-| CONSTRAINT | labels_applicationId_fkey * |  |  |  |
-| CONSTRAINT | labels_metadataId_fkey * |  |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| source | text | ✅ |  |  
+| value | text |  |  |  
+| shortname | text |  |  |  
+| metadataId | text | ✅ |  |  
+| applicationId | text | ✅ |  |  
+| CONSTRAINT | labels_pkey * |  |  |  
+| CONSTRAINT | labels_applicationId_fkey * |  |  |  
+| CONSTRAINT | labels_metadataId_fkey * |  |  |  
 
 ####  `metadata`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| id | text | ✅ |  |  |
-| createdAt | timestamp(3) * |  |  |  |
-| updatedAt | timestamp(3) * |  |  |  |
-| createdById | text | ✅ |  |  |
-| updatedById | text | ✅ |  |  |
-| dataOwnerId | text |  |  |  |
-| CONSTRAINT | metadata_pkey * |  |  |  |
-| CONSTRAINT | metadata_createdById_fkey * |  |  |  |
-| CONSTRAINT | metadata_dataOwnerId_fkey * |  |  |  |
-| CONSTRAINT | metadata_updatedById_fkey * |  |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| createdAt | timestamp(3) * |  |  |  
+| updatedAt | timestamp(3) * |  |  |  
+| createdById | text | ✅ |  |  
+| updatedById | text | ✅ |  |  
+| dataOwnerId | text |  |  |  
+| CONSTRAINT | metadata_pkey * |  |  |  
+| CONSTRAINT | metadata_createdById_fkey * |  |  |  
+| CONSTRAINT | metadata_dataOwnerId_fkey * |  |  |  
+| CONSTRAINT | metadata_updatedById_fkey * |  |  |  
 
 #### `users`
 
-| Colonne | Type | Not Null | PK | FK |
-|---------|------|-----------|----|----|
-| keycloakId | text | ✅ |  |  |
-| email | text | ✅ |  |  |
-| organizationId | text |  |  |  |
-| permissions | text | ✅ |  |  |
-| CONSTRAINT | users_pkey * |  |  |  |
-| CONSTRAINT | users_organizationId_fkey * |  |  |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| keycloakId | text | ✅ |  |  
+| email | text | ✅ |  |  
+| organizationId | text |  |  |  
+| permissions | text | ✅ |  |  
+| CONSTRAINT | users_pkey * |  |  |  
+| CONSTRAINT | users_organizationId_fkey * |  |  |  
 
 
 ### Objets

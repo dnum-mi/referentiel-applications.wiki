@@ -24,8 +24,8 @@ Colonne | Type | Not Null | Description
 | label | text |  |  |  
 | applicationId | text | ✅ |  |  
 | hostingOptionId | text |  |  |  
-| CONSTRAINT | Hosting_applicationId_fkey * |  | ✅ |  
-| CONSTRAINT | Hosting_hostingOptionId_fkey * |  | ✅ |  
+| CONSTRAINT | Hosting_applicationId_fkey * |  |  |  
+| CONSTRAINT | Hosting_hostingOptionId_fkey * |  | |  
 
 #### `HostingOption`
 
@@ -47,7 +47,7 @@ Colonne | Type | Not Null | Description
 | url | text |  |  |  
 | sigle | text |  |  |  
 | parentId | text |  |  |  
-| CONSTRAINT | Organization_parentId_fkey * |  | ✅ |  
+| CONSTRAINT | Organization_parentId_fkey * |  |  |  
 
 #### `actorTypes`
 
@@ -83,11 +83,11 @@ Colonne | Type | Not Null | Description
 | applicationId | text | ✅ |  |  
 | notifierId | text | ✅ |  |  
 | description | text | ✅ |  |  
-| status | AnomalyNotificationStatus * | ✅ |  |  
+| status | AnomalyNotificationStatus * |  |  |  
 | createdAt | timestamp(3) * |  |  |  
 | updatedAt | timestamp(3) * |  |  |  
-| CONSTRAINT | anomalyNotification_applicationId_fkey * |  | ✅ |  
-| CONSTRAINT | anomalyNotification_notifierId_fkey * |  | ✅ |  
+| CONSTRAINT | anomalyNotification_applicationId_fkey * |  |  |  
+| CONSTRAINT | anomalyNotification_notifierId_fkey * |  |  |  
 
 #### `anomalyNotificationHistory`
 
@@ -98,7 +98,7 @@ Colonne | Type | Not Null | Description
 | action | text | ✅ |  |  
 | status | AnomalyNotificationStatus * | ✅ |  |  
 | date | timestamp(3) * |  |  |  
-| CONSTRAINT | anomalyNotificationHistory_issueNotificationId_fkey * |  | ✅ |  
+| CONSTRAINT | anomalyNotificationHistory_issueNotificationId_fkey * |  | |  
 
 #### `applications`
 

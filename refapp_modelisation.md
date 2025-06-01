@@ -22,7 +22,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | metadataId | text | ✅ |  |  
 | ownerId | text | ✅ | Identifiant technique sso de l'utilisateurs de l'applications |  
 | targetPopulations | text |  | agents ou citoyens utilisateurs de l'applications |  
-| priorityRestart | priorityRestart * |  | type de priorité de rédémarrage allant de R0 à R5 |  
+| priorityRestart | priorityRestart * |  | priorité de rédémarrage allant de R0 à R5 |  
 | *CONSTRAINT* | *applications_pkey* * |  |  |  
 | *CONSTRAINT* | *applications_metadataId_fkey* * |  |  | 
 | *CONSTRAINT* | *applications_ownerId_fkey* * |  |  |  
@@ -131,8 +131,8 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | notifierId | text | ✅ | identifiant technique SSO de l'utilisateur d'une application |  
 | description | text | ✅ |  |  
 | status | AnomalyNotificationStatus * |  |  |  
-| createdAt | timestamp(3) * |  |  |  
-| updatedAt | timestamp(3) * |  |  |  
+| createdAt | timestamp(3) * |  | Date de création de la notification. |  
+| updatedAt | timestamp(3) * |  |  Date de mise à jour de la notification.|  
 | *CONSTRAINT* | *anomalyNotification_applicationId_fkey* * |  |  |  
 | *CONSTRAINT* | *anomalyNotification_notifierId_fkey* * |  |  |  
 
@@ -205,19 +205,21 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `users`
 
+- **description** : **gestion des utilisateurs du produit numérique [referentiel-applications](https://github.com/dnum-mi/referentiel-applications) ainsi que des permissions associées ('read','write','admin','')**. Une permission de type *null* ou *blank* ne doit plus aucun droit à un utlisateur
+
 | Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
+|:---------|:------:|:-----------:|:----:|
 | keycloakId | text | ✅ |  |  
 | email | text | ✅ |  |  
 | organizationId | text |  |  |  
-| permissions | text | ✅ |  |  
+| permissions | text | ✅ | - read <br> - write <br> - admin |
 | *CONSTRAINT* | *users_pkey* * |  |  |  
 | *CONSTRAINT* | *users_organizationId_fkey* * |  |  |  
 
 
 #### `ExternalRessource`
 
--- *description** : **identifie les liens externes associées à une application ou service socle (ex: document, service)**
+-- **description** : **identifie les liens externes associées à une application ou service socle (ex: document, service)**
 
 Colonne | Type | Not Null | Description
 |:--|:------:|:-----------:|:----:|
@@ -227,6 +229,8 @@ Colonne | Type | Not Null | Description
 | type | ExternalRessourceType * | ✅ |  |
 | applicationId | text | ✅ | identifiant technique de l'application |
 
+
+:warning: **La définition des objets est en reconstruction**
 
 ### Objets
 
@@ -269,6 +273,7 @@ L'objet **Actors** sert à représenter les informations relative un acteur pour
 
 
 #### Objet anomaly-notification
+
 L'objet **Anomaly-notification** sert à représenter les informations relative à un signalement d'anomalie sur les données de l'application.
 
 | Objet | Id | Nom | Description |

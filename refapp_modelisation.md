@@ -18,7 +18,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | logo | text |  |  |  
 | description | text | ✅ | description de l'application sous la forme d'un texte libre formatable |  
 | purposes | text |  | liste des objectifs d'une application  |  
-| tags | text |  |  |  information de référencement qui peut être partagée avec d'autres applications (ex: IA, API,...)|
+| tags | text |  |  *tag* d'informations qui peut être partagée avec d'autres applications (ex: IA, API,...)|
 | metadataId | text | ✅ |  |  
 | ownerId | text | ✅ | Identifiant technique sso de l'utilisateurs de l'applications |  
 | targetPopulations | text |  | agents ou citoyens utilisateurs de l'applications |  
@@ -94,7 +94,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `Hosting`
 
-- **description**: **Lieu d'hébergement d'une applications*
+- **description**: **Lieu d'hébergement d'une applications**
 
 | Colonne | Type | Not Null | Description |
 |:---------|:------:|:-----------:|:----:|
@@ -151,7 +151,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `compliances`
 
-- :warning: **La table est en cours de reconstruction (cf. [issue #707](https://github.com/dnum-mi/referentiel-applications/issues/707)**
+- :warning: **La table est en cours de reconstruction (cf. [issue #707](https://github.com/dnum-mi/referentiel-applications/issues/707)**)
 
 #### `events`
 

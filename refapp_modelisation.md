@@ -105,7 +105,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | platform | text | ✅ |  | 
 | provider | text | ✅ |  | 
 
-La liste des types d'hébergement sont sur [resana](https://resana.numerique.gouv.fr/public/perimetre/consulter/602333?information=31254501).
+:information_source: **La liste des types d'hébergement est sur [resana](https://resana.numerique.gouv.fr/public/perimetre/consulter/602333?information=31254501)**.
 
 #### `anomalyNotification`
 
@@ -134,22 +134,7 @@ La liste des types d'hébergement sont sur [resana](https://resana.numerique.gou
 
 #### `compliances`
 
-| Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
-| id | text (UUID) | ✅ |  |  |
-| type | ComplianceType * | ✅ |  |  
-| name | text | ✅ |  |  
-| status | ComplianceStatus * | ✅ |  |  
-| validityStart | timestamp(3) * |  |  |  
-| validityEnd | timestamp(3) * |  |  |  
-| scoreValue | text |  |  |  
-| scoreUnit | text |  |  |  
-| notes | text |  |  |  
-| metadataId | text |  |  |  
-| applicationId | text |  |  |  
-| *CONSTRAINT* | *compliances_pkey* * |  |  |  
-| *CONSTRAINT* | *compliances_applicationId_fkey* * |  |  |  
-| *CONSTRAINT* | *compliances_metadataId_fkey* * |  |  |  
+:warning: **La table est en cours de reconstruction (cf. [issue #707](https://github.com/dnum-mi/referentiel-applications/issues/707)**
 
 #### `events`
 

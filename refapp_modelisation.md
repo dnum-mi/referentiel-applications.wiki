@@ -12,15 +12,15 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 |---------|------|-----------|----|
 | id | text (UUID) | ✅ | Identifiant technique |  
 | label | text | ✅ |  nom de l'application |  
-| shortName | text |  |  |  
+| shortName | text |  | nom court de l'application / sigle |  
 | logo | text |  |  |  
-| description | text | ✅ |  |  
-| purposes | text |  | liste des objectifs  |  
-| tags | text |  |  |  |
+| description | text | ✅ | description de l'application sous la forme d'un texte libre formatable |  
+| purposes | text |  | liste des objectifs d'une application  |  
+| tags | text |  |  |  information de référencement qui peut être partagée avec d'autres applications (ex: IA, API,...)|
 | metadataId | text | ✅ |  |  
-| ownerId | text | ✅ |  |  
-| targetPopulations | text |  |  |  
-| priorityRestart | priorityRestart * |  |  |  
+| ownerId | text | ✅ | Identifiant technique sso de l'utilisateurs de l'applications |  
+| targetPopulations | text |  | agents ou citoyens utilisateurs de l'applications |  
+| priorityRestart | priorityRestart * |  | type de priorité de rédémarrage allant de R0 à R5 |  
 | *CONSTRAINT* | *applications_pkey* * |  |  |  
 | *CONSTRAINT* | *applications_metadataId_fkey* * |  |  | 
 | *CONSTRAINT* | *applications_ownerId_fkey* * |  |  |  

@@ -16,7 +16,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | label | text | ✅ |  nom de l'application |  
 | shortName | text |  | nom court de l'application / sigle |  
 | logo | text |  |  |  
-| description | text | ✅ | description de l'application sous la forme d'un texte libre formatable |  
+| description | text | ✅ | description de l'application sous la forme d'un texte libre et enrichi |  
 | purposes | text |  | liste des objectifs d'une application  |  
 | tags | text |  |  *tag* d'informations qui peut être partagée avec d'autres applications (ex: IA, API,...)|
 | metadataId | text | ✅ |  |  

@@ -42,12 +42,12 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 |---------|------|-----------|----|
 | id | text (UUID) | ✅ |  |  
 | role | text |  |  |  |
-| organizationId | text |  |  |  
-| applicationId | text |  |  |  
-| email | text |  |  |  
-| firstname | text |  |  |  
-| lastname | text |  |  |  
-| actorTypeId | text |  |  |  
+| organizationId | text |  |  identifiant technique de l'organisation|  
+| applicationId | text |  | identifiant technique de l'application |  
+| email | text |  | courriel personnel ou boite fonctionnelle |  
+| firstname | text |  |  prénom d'une personne|  
+| lastname | text |  |  nom d'une personne|  
+| actorTypeId | text |  | type d'acteur |  
 | *CONSTRAINT* | *actors_pkey * |  |  |  
 | *CONSTRAINT* | *actors_actorTypeId_fkey * |  |  |  
 | *CONSTRAINT* | *actors_applicationId_fkey * |  |  |  
@@ -85,27 +85,30 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `Hosting`
 
+**Lieu d'hébergement d'une applications**
+
 | Colonne | Type | Not Null | Description |
 |---------|------|-----------|----|
 | id | text (UUID) | ✅ |  |  
-| label | text |  |  |  
-| applicationId | text | ✅ |  |  
-| hostingOptionId | text |  |  |  
+| label | text |  | nom  |  
+| applicationId | text | ✅ |  identifiant technique de l'application|  
+| hostingOptionId | text |  |  identfiant technique du référentiel des sites d'hébergement|  
 | *CONSTRAINT* | *Hosting_applicationId_fkey* * |  |  |  
 | *CONSTRAINT* | *Hosting_hostingOptionId_fkey* * |  | |  
 
 #### `HostingOption`
 
+**référentiel des sites d'hébergement**
 | Colonne | Type | Not Null | Description |
 |---------|------|-----------|----|
 | id | text (UUID) | ✅ |  | 
-| room | text |  |  | 
-| building | text |  |  |  
-| site | text | ✅ |  |  |
-| platform | text | ✅ |  | 
-| provider | text | ✅ |  | 
+| room | text |  | pièces (un sous ensemble d'un bâtiment) | 
+| building | text |  |  bâtiment |  
+| site | text | ✅ |  | lieu physique |
+| platform | text | ✅ | type de plateforme | 
+| provider | text | ✅ | fournisseurs d'hébergement| 
 
-:information_source: **La liste des types d'hébergement est sur [resana](https://resana.numerique.gouv.fr/public/perimetre/consulter/602333?information=31254501)**.
+:information_source: **La liste des sites/types d'hébergement est sur [resana](https://resana.numerique.gouv.fr/public/perimetre/consulter/602333?information=31254501)**.
 
 #### `anomalyNotification`
 

@@ -59,11 +59,11 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | Colonne | Type | Not Null | Description |
 |---------|------|-----------|----|
 | id | text (UUID) | ✅ |  |  
-| code | text |  |  code du type d'acteur |  
-| label | text | ✅ |  libellé du type d'acteur |  
-| description | text |  |  précision sur le libellé si nécécssaire |  
+| code¹ | text |  |  code du type d'acteur |  
+| label¹ | text | ✅ |  libellé du type d'acteur |  
+| description¹ | text |  |  précision sur le libellé si nécécssaire |  
 
-**Précision sur le libellé sur le type d'acteur**
+[1] : **Précision sur le libellé sur le type d'acteur**
 
 | code | label | description|
 |:---|:---:|:---:|
@@ -91,8 +91,8 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | label | text |  |  |  
 | applicationId | text | ✅ |  |  
 | hostingOptionId | text |  |  |  
-| CONSTRAINT | Hosting_applicationId_fkey * |  |  |  
-| CONSTRAINT | Hosting_hostingOptionId_fkey * |  | |  
+| *CONSTRAINT* | *Hosting_applicationId_fkey* * |  |  |  
+| *CONSTRAINT* | *Hosting_hostingOptionId_fkey* * |  | |  
 
 #### `HostingOption`
 
@@ -117,8 +117,8 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | status | AnomalyNotificationStatus * |  |  |  
 | createdAt | timestamp(3) * |  |  |  
 | updatedAt | timestamp(3) * |  |  |  
-| CONSTRAINT | anomalyNotification_applicationId_fkey * |  |  |  
-| CONSTRAINT | anomalyNotification_notifierId_fkey * |  |  |  
+| *CONSTRAINT* | *anomalyNotification_applicationId_fkey* * |  |  |  
+| *CONSTRAINT* | *anomalyNotification_notifierId_fkey* * |  |  |  
 
 #### `anomalyNotificationHistory`
 
@@ -129,7 +129,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | action | text | ✅ |  |  
 | status | AnomalyNotificationStatus * | ✅ |  |  
 | date | timestamp(3) * |  |  |  
-| CONSTRAINT | anomalyNotificationHistory_issueNotificationId_fkey * |  | |  
+| *CONSTRAINT* | *anomalyNotificationHistory_issueNotificationId_fkey* * |  | |  
 
 #### `compliances`
 
@@ -146,9 +146,9 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | notes | text |  |  |  
 | metadataId | text |  |  |  
 | applicationId | text |  |  |  
-| CONSTRAINT | compliances_pkey * |  |  |  
-| CONSTRAINT | compliances_applicationId_fkey * |  |  |  
-| CONSTRAINT | compliances_metadataId_fkey * |  |  |  
+| *CONSTRAINT* | *compliances_pkey* * |  |  |  
+| *CONSTRAINT* | *compliances_applicationId_fkey* * |  |  |  
+| *CONSTRAINT* | *compliances_metadataId_fkey* * |  |  |  
 
 #### `events`
 
@@ -161,9 +161,9 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | description | character * |  |  |  
 | metadataId | text | ✅ |  |  
 | applicationId | text | ✅ |  |  
-| CONSTRAINT | events_pkey * |  |  |  
-| CONSTRAINT | events_applicationId_fkey * |  |  |  
-| CONSTRAINT | events_metadataId_fkey * |  |  |  
+| *CONSTRAINT* | *events_pkey* * |  |  |  
+| *CONSTRAINT* | *events_applicationId_fkey* * |  |  |  
+| *CONSTRAINT* | *events_metadataId_fkey* * |  |  |  
 
 #### `labels`
 
@@ -175,9 +175,9 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | shortname | text |  |  |  
 | metadataId | text | ✅ |  |  
 | applicationId | text | ✅ |  |  
-| CONSTRAINT | labels_pkey * |  |  |  
-| CONSTRAINT | labels_applicationId_fkey * |  |  |  
-| CONSTRAINT | labels_metadataId_fkey * |  |  |  
+| *CONSTRAINT* | *labels_pkey* * |  |  |  
+| *CONSTRAINT* | *labels_applicationId_fkey* * |  |  |  
+| *CONSTRAINT* | *labels_metadataId_fkey* * |  |  |  
 
 ####  `metadata`
 
@@ -189,10 +189,10 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | createdById | text | ✅ |  |  
 | updatedById | text | ✅ |  |  
 | dataOwnerId | text |  |  |  
-| CONSTRAINT | metadata_pkey * |  |  |  
-| CONSTRAINT | metadata_createdById_fkey * |  |  |  
-| CONSTRAINT | metadata_dataOwnerId_fkey * |  |  |  
-| CONSTRAINT | metadata_updatedById_fkey * |  |  |  
+| *CONSTRAINT* | *metadata_pkey* * |  |  |  
+| *CONSTRAINT* | *metadata_createdById_fkey* * |  |  |  
+| *CONSTRAINT* | *metadata_dataOwnerId_fkey* * |  |  |  
+| *CONSTRAINT* | *metadata_updatedById_fkey* * |  |  |  
 
 #### `users`
 
@@ -202,8 +202,8 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | email | text | ✅ |  |  
 | organizationId | text |  |  |  
 | permissions | text | ✅ |  |  
-| CONSTRAINT | users_pkey * |  |  |  
-| CONSTRAINT | users_organizationId_fkey * |  |  |  
+| *CONSTRAINT* | *users_pkey* * |  |  |  
+| *CONSTRAINT* | *users_organizationId_fkey* * |  |  |  
 
 
 #### `ExternalRessource`

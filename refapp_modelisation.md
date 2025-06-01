@@ -125,7 +125,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | id | text (UUID) | ✅ |  | 
 | room | text |  | pièces (un sous ensemble d'un bâtiment) | 
 | building | text |  |  bâtiment |  
-| site | text | ✅ |  | lieu physique |
+| site | text | ✅ |  lieu physique |
 | platform | text | ✅ | type de plateforme | 
 | provider | text | ✅ | fournisseurs d'hébergement| 
 
@@ -161,6 +161,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `compliances`
 
+- **description** : **les conformités d'une application regroupant les informations de DIMA, PDMA, RGAA, DSFR, RGPD, Homologation**  
 - :warning: **La table est en cours de reconstruction (cf. [issue #707](https://github.com/dnum-mi/referentiel-applications/issues/707)**)
 
 #### `events`
@@ -215,14 +216,14 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 #### `users`
 
-- **description** : **gestion des utilisateurs du produit numérique [referentiel-applications](https://github.com/dnum-mi/referentiel-applications) ainsi que des permissions associées ('read','write','admin','')**. Une permission de type *null* ou *blank* ne doit plus aucun droit à un utlisateur
+- **description** : **gestion des utilisateurs du produit numérique [referentiel-applications](https://github.com/dnum-mi/referentiel-applications) ainsi que des permissions associées ('read','write','admin','')**. Une permission de type *null* ou *blank* ne donne aucun droit à un utilisateur
 
 | Colonne | Type | Not Null | Description |
-|:---------|:------:|:-----------:|:----:|
+|:---------|:------:|:-----------:|:----|
 | keycloakId | text | ✅ |  |  
 | email | text | ✅ |  |  
 | organizationId | text |  |  |  
-| permissions | text | ✅ | - read <br> - write <br> - admin |
+| permissions | text | ✅ | - read <br> - write <br> - admin <br> - blank |
 | *CONSTRAINT* | *users_pkey* * |  |  |  
 | *CONSTRAINT* | *users_organizationId_fkey* * |  |  |  
 
@@ -232,11 +233,11 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 - **description** : **identifie les liens externes associées à une application ou service socle (ex: document, service)**
 
 Colonne | Type | Not Null | Description
-|:--|:------:|:-----------:|:----:|
+|:--|:------:|:-----------:|:----|
 | id | text (UUID) | ✅ |  |
 | link | text | ✅ |  lien url des documents externes|
 | description | text |  |  |
-| type | ExternalRessourceType * | ✅ |  |
+| type | ExternalRessourceType * | ✅ | <br> - Documentation <br> - Service <br> - Supervision <br> - Mesure d'audience  |
 | applicationId | text | ✅ | identifiant technique de l'application |
 
 - **écran associé** : 
@@ -245,6 +246,8 @@ Colonne | Type | Not Null | Description
 
 
 :warning: **La définition des objets est en reconstruction**
+
+
 
 ### Objets
 

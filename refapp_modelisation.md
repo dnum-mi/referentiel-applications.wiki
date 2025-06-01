@@ -6,15 +6,82 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 
 ### Tables
 
-#### `ExternalRessource`
+#### `applications`
 
-Colonne | Type | Not Null | Description
-|:--|:------:|:-----------:|:----:|
-| id | text (UUID) | ✅ |  |
-| link | text | ✅ |  |
-| description | text |  |  |
-| type | ExternalRessourceType * | ✅ |  |
-| applicationId | text | ✅ |  |
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ | Identifiant technique |  
+| label | text | ✅ |  nom de l'application |  
+| shortName | text |  |  |  
+| logo | text |  |  |  
+| description | text | ✅ |  |  
+| purposes | text |  | liste des objectifs  |  
+| tags | text |  |  |  |
+| metadataId | text | ✅ |  |  
+| ownerId | text | ✅ |  |  
+| targetPopulations | text |  |  |  
+| priorityRestart | priorityRestart * |  |  |  
+| *CONSTRAINT* | *applications_pkey* * |  |  |  
+| *CONSTRAINT* | *applications_metadataId_fkey* * |  |  | 
+| *CONSTRAINT* | *applications_ownerId_fkey* * |  |  |  
+
+#### `Organization`
+
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| label | text | ✅ |  |  
+| url | text |  |  |  
+| sigle | text |  |  |  
+| parentId | text |  |  |  
+| CONSTRAINT | Organization_parentId_fkey * |  |  |  
+
+#### `actors`
+
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| role | text |  |  |  |
+| organizationId | text |  |  |  
+| applicationId | text |  |  |  
+| email | text |  |  |  
+| firstname | text |  |  |  
+| lastname | text |  |  |  
+| actorTypeId | text |  |  |  
+| *CONSTRAINT* | *actors_pkey * |  |  |  
+| *CONSTRAINT* | *actors_actorTypeId_fkey * |  |  |  
+| *CONSTRAINT* | *actors_applicationId_fkey * |  |  |  
+| *CONSTRAINT* | *actors_organizationId_fkey * |  |  |  
+
+
+#### `actorTypes`
+
+| Colonne | Type | Not Null | Description |
+|---------|------|-----------|----|
+| id | text (UUID) | ✅ |  |  
+| code | text |  |  code du type d'acteur |  
+| label | text | ✅ |  libellé du type d'acteur |  
+| description | text |  |  précision sur le libellé si nécécssaire |  
+
+**Précision sur le libellé sur le type d'acteur**
+
+| code | label | description|
+|:---|:---:|:---:|
+| MOA| Maîtrise d’Ouvrage| |
+| MOE| Maîtrise d’Œuvre| |
+| RSSI| Responsable de la Sécurité des Systèmes d’Information| |
+| AA| Architecte Applicatif| |
+| AT| Architecte Technique| |
+| TMA| Tierce Maintenance Applicative| |
+| REP| Responsable d'exploitation opérationel| |
+| RTO| Responsable de traitement opérationnel| |
+| RSIMM| Responsable des SI Métier et de la Modernisation| |
+| CPD| Correspondant à la Protection des Données| |
+| CSM| Correspondant Stratégique Métier| Organisme Bénéficiaire|
+| PO| Product Owner| |
+| PM| Product Manager| |
+| HEB| Responsable de l'hébergement| |
+| OTHER| Autre| Autre type d’acteur|
 
 #### `Hosting`
 
@@ -38,42 +105,6 @@ Colonne | Type | Not Null | Description
 | platform | text | ✅ |  | 
 | provider | text | ✅ |  | 
 
-#### `Organization`
-
-| Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
-| id | text (UUID) | ✅ |  |  
-| label | text | ✅ |  |  
-| url | text |  |  |  
-| sigle | text |  |  |  
-| parentId | text |  |  |  
-| CONSTRAINT | Organization_parentId_fkey * |  |  |  
-
-#### `actorTypes`
-
-| Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
-| id | text (UUID) | ✅ |  |  
-| code | text |  |  |  
-| label | text | ✅ |  |  
-| description | text |  |  |  
-
-#### `actors`
-
-| Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
-| id | text (UUID) | ✅ |  |  
-| role | text |  |  |  |
-| organizationId | text |  |  |  
-| applicationId | text |  |  |  
-| email | text |  |  |  
-| firstname | text |  |  |  
-| lastname | text |  |  |  
-| actorTypeId | text |  |  |  
-| CONSTRAINT | actors_pkey * |  |  |  
-| CONSTRAINT | actors_actorTypeId_fkey * |  |  |  
-| CONSTRAINT | actors_applicationId_fkey * |  |  |  
-| CONSTRAINT | actors_organizationId_fkey * |  |  |  
 
 #### `anomalyNotification`
 
@@ -99,25 +130,6 @@ Colonne | Type | Not Null | Description
 | status | AnomalyNotificationStatus * | ✅ |  |  
 | date | timestamp(3) * |  |  |  
 | CONSTRAINT | anomalyNotificationHistory_issueNotificationId_fkey * |  | |  
-
-#### `applications`
-
-| Colonne | Type | Not Null | Description |
-|---------|------|-----------|----|
-| id | text (UUID) | ✅ |  |  
-| label | text | ✅ |  |  
-| shortName | text |  |  |  
-| logo | text |  |  |  
-| description | text | ✅ |  |  
-| purposes | text |  |  |  
-| tags | text |  |  |  |
-| metadataId | text | ✅ |  |  
-| ownerId | text | ✅ |  |  
-| targetPopulations | text |  |  |  
-| priorityRestart | priorityRestart * |  |  |  
-| CONSTRAINT | applications_pkey * |  |  |  
-| CONSTRAINT | applications_metadataId_fkey * |  |  | 
-| CONSTRAINT | applications_ownerId_fkey * |  |  |  
 
 #### `compliances`
 
@@ -192,6 +204,17 @@ Colonne | Type | Not Null | Description
 | permissions | text | ✅ |  |  
 | CONSTRAINT | users_pkey * |  |  |  
 | CONSTRAINT | users_organizationId_fkey * |  |  |  
+
+
+#### `ExternalRessource`
+
+Colonne | Type | Not Null | Description
+|:--|:------:|:-----------:|:----:|
+| id | text (UUID) | ✅ |  |
+| link | text | ✅ |  |
+| description | text |  |  |
+| type | ExternalRessourceType * | ✅ |  |
+| applicationId | text | ✅ |  |
 
 
 ### Objets

@@ -169,11 +169,11 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 - **description** :
 
 | Colonne | Type | Not Null | Description |
-|:---------|:------:|:-----------:|:----:|
+|:---------|:------:|:-----------:|:----|
 | id | text (UUID) | ✅ |  |  
 | start | date |  |  |  
 | end | date |  |  |  
-| type | EventType * | ✅ |  |  
+| type | EventType * | ✅ | <br> **Valeurs autorisées** <br> - En construction <br> - En production <br> - En décommissionnement <br> - Decommissionnée <br> - Evènements |  
 | description | character * |  |  |  
 | metadataId | text | ✅ |  |  
 | applicationId | text | ✅ |  |  
@@ -192,7 +192,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | value | text |  | code |  
 | shortname | text |  | valeur |  
 | metadataId | text | ✅ |  |  
-| applicationId | text | ✅ |  |  
+| applicationId | text | ✅ | identifiant technique de l'application |  
 | *CONSTRAINT* | *labels_pkey* * |  |  |  
 | *CONSTRAINT* | *labels_applicationId_fkey* * |  |  |  
 | *CONSTRAINT* | *labels_metadataId_fkey* * |  |  |  
@@ -223,7 +223,7 @@ Avant prise en compte de la gestion des conformités [#707](https://github.com/d
 | keycloakId | text | ✅ |  |  
 | email | text | ✅ |  |  
 | organizationId | text |  |  |  
-| permissions | text | ✅ | - read <br> - write <br> - admin <br> - blank |
+| permissions | text | ✅ | **Valeurs autoriséees** <br> - read <br> - write <br> - admin <br> - blank |
 | *CONSTRAINT* | *users_pkey* * |  |  |  
 | *CONSTRAINT* | *users_organizationId_fkey* * |  |  |  
 
@@ -237,7 +237,7 @@ Colonne | Type | Not Null | Description
 | id | text (UUID) | ✅ |  |
 | link | text | ✅ |  lien url des documents externes|
 | description | text |  |  |
-| type | ExternalRessourceType * | ✅ | <br> - Documentation <br> - Service <br> - Supervision <br> - Mesure d'audience  |
+| type | ExternalRessourceType * | ✅ | **Valeurs autorisées** <br> - Documentation <br> - Service <br> - Supervision <br> - Mesure d'audience  |
 | applicationId | text | ✅ | identifiant technique de l'application |
 
 - **écran associé** : 

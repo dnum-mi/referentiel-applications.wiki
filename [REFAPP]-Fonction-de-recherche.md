@@ -62,7 +62,7 @@ Cependant, elles peuvent être rendues visibles si nécessaire.
 
 ---
 
-### 🌟 Qualité  
+### 🌟 Qualité *(à confirmer)*   
 Par défaut, les applications ayant un niveau de qualité égal à **0** ne sont **pas affichées**.  
 ➡️ Il est possible de définir une **plage de qualité** (*minimum et maximum inclus*) pour filtrer les résultats.
 
